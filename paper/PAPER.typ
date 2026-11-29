@@ -193,7 +193,7 @@ In each study, a target domain shows six records from an early regime $E_1$ (e.g
 == Prospective specification, accounting, and uncertainty
 For every study, the protocol (`PROTOCOL.md`), prompt generator and runner (`study.py`), and offline unit tests (`test_study.py`) were committed to git _before_ any live API call, and the SHA-256 digest of `PROTOCOL.md` is stored in each SQLite archive. Because these commits live in a local repository rather than an independent timestamped registry such as OSF, we describe the studies as *prospectively specified* rather than preregistered. All live traffic passed through atomic SQLite reservation-and-reconciliation budget guards (`kill_test_budget.py` for OpenAI; `multi_provider_budget.py` for Anthropic and OpenRouter); across 12,352 calls there were no API errors and no unreconciled reservations (Table 1). We use _model_ for a distinct checkpoint and _arm_ for a model run at one reasoning setting: the studies cover 30 models (8 OpenAI and 22 from seven other families) in 38 arms (15 OpenAI and 23 others).
 
-*Units of analysis and uncertainty.* Although the archive holds 12,352 calls, each model × condition cell contains _n_ = 24 domains (Stage 1–2, G1–G4, G6 Part 1) or _n_ = 16 domains (G5, G6 Part 2, G7). In two-ticket tasks (Stage 1–2, G1–G3, G5-B, G6 Part 1, G7-A), each domain's score is the mean of two ticket decisions and so takes values in {0, 0.5, 1}. Cell values are mean domain scores expressed as percentages; a mean equals the share of domains with full inversion only when no domain scores 0.5. For these fractional scores we report domain-level nonparametric bootstrap 95% confidence intervals (5,000 resamples, fixed seeds) and, where informative, the full distribution of domain scores, rather than treating means as binomial counts. Wilson score 95% intervals are used only for genuinely binary domain outcomes: exact conjunction matches (Table 2) and single-ticket decisions in G4-B, G5-C, and G7-B. Where responses were truncated, we report the exact valid/_N_ denominator together with a conservative intent-to-treat (ITT) rate. The error bars in the figures are per-cell intervals recomputed from the raw response archives by `paper/compute_cell_cis.py`, which replays all nine studies offline, reproduces each `analysis.json` byte for byte, and checks every recomputed cell rate against it (intervals listed in `paper/cell_cis.json`). Two caveats apply. A percentile bootstrap interval collapses to a point when every domain in a cell has the same score, so a two-ticket cell at 0% or 100% shows no error bar even though its uncertainty is not zero (a binary 24/24 would have a Wilson interval of [86.2, 100]). And with 16–24 domains, bootstrap endpoints are coarse and can shift by one domain step under a different seed.
+*Units of analysis and uncertainty.* Although the archive holds 12,352 calls, each model × condition cell contains _n_ = 24 domains (Stage 1–2, G1–G4, G6 Part 1) or _n_ = 16 domains (G5, G6 Part 2, G7). In two-ticket tasks (Stage 1–2, G1–G3, G5-B, G6 Part 1, G7-A), each domain's score is the mean of two ticket decisions and so takes values in {0, 0.5, 1}. Cell values are mean domain scores expressed as percentages; a mean equals the share of domains with full inversion only when no domain scores 0.5. For these fractional scores we report domain-level nonparametric bootstrap 95% confidence intervals (5,000 resamples, fixed seeds) and, where informative, the full distribution of domain scores, rather than treating means as binomial counts. Wilson score 95% intervals are used only for genuinely binary domain outcomes: exact conjunction matches (Table 2) and single-ticket decisions in G4-B, G5-C, and G7-B. Where responses were truncated, we report the exact valid/_N_ denominator together with a conservative intent-to-treat (ITT) rate. The error bars in the figures are per-cell intervals recomputed from the raw response archives by `paper/compute_cell_cis.py`, which replays all nine studies offline, reproduces each `analysis.json` byte for byte, and checks every recomputed cell rate against it (intervals listed in `paper/cell_cis.json`). Two caveats apply. A percentile bootstrap interval collapses to a point when every domain in a cell has the same score, so a two-ticket cell at 0% or 100% shows no error bar even though its uncertainty is not zero (a binary 24/24 would have a Wilson interval of [86.2, 100]; Appendix A lists every such cell). And with 16–24 domains, bootstrap endpoints are coarse and can shift by one domain step under a different seed.
 
 #figure(
   {
@@ -394,3 +394,44 @@ Wei, J., Wei, J., Tay, Y., Tran, D., Webson, A., Lu, Y., Chen, X., Liu, H., Huan
 Xie, S.~M., Raghunathan, A., Liang, P., & Ma, T. (2022). An explanation of in-context learning as implicit Bayesian inference. _ICLR_.
 
 Yadlowsky, S., Doshi, L., & Tripuraneni, N. (2023). Pretraining data mixtures enable narrow model selection capabilities in transformer models. _arXiv:2311.00871_.
+
+// ==== APPENDIX ====
+#set text(size: 10pt)
+#set par(justify: true, hanging-indent: 0pt, leading: 0.58em, spacing: 0.88em)
+
+#heading(numbering: none)[Appendix A: Sensitivity of Collapsed Bootstrap Intervals]
+
+Of the 297 two-ticket cells in `paper/cell_cis.json`, 185 have a bootstrap interval that collapses to a single point because every valid domain received the same score; all of them are at exactly 0% or 100%. Table 3 groups these cells by value and number of valid domains and gives the Wilson interval that the same count would receive if each domain were scored as one binary outcome (_k_ = 0 or _k_ = _n_). For the 176 cells with 16 or 24 domains, a cell reported at 100% is compatible with a true rate as low as 80.6–86.2%, and a cell at 0% with one as high as 13.8–19.4%. Statements in the text about 0% or 100% therefore describe the observed domains, not exact population rates. The cells with fewer than 16 valid domains come from heavily truncated G6 arms, two of which are excluded from every analysis. `paper/compute_cell_cis.py` regenerates this table.
+
+#figure(
+  placement: none,
+  {
+    set text(size: 8.6pt, number-width: "tabular")
+    show raw: set text(size: 7.6pt)
+    table(
+      columns: (auto, auto, auto, auto, 1fr),
+      stroke: none,
+      inset: (x: 6pt, y: 3.2pt),
+      align: (right, right, right, right, left),
+      table.hline(stroke: 0.8pt),
+      table.header([*Observed*], [*Valid domains*], [*Cells*], [*Wilson 95% CI*], [*Where*]),
+      table.hline(stroke: 0.5pt),
+      [0%], [24], [65], [[0.0, 13.8]], [Stage 2, G1, G2, G4-A, G6],
+      [0%], [16], [27], [[0.0, 19.4]], [G5-B, G6, G7-A],
+      [0%], [14], [1], [[0.0, 21.5]], [G7-A (`gpt-5.4`, one-audit arm)],
+      [0%], [10], [1], [[0.0, 27.8]], [G6 (`deepseek-r1-0528`)],
+      [0%], [9], [1], [[0.0, 29.9]], [G6 (`mistral-large-4.0`)†],
+      [0%], [1], [1], [[0.0, 79.3]], [G6 (`claude-haiku-5.5`)†],
+      [100%], [24], [71], [[86.2, 100.0]], [Stage 2, G1, G2, G4-A, G6],
+      [100%], [16], [13], [[80.6, 100.0]], [G5-B, G7-A],
+      [100%], [5], [1], [[56.6, 100.0]], [G6 (`claude-haiku-5.5`)†],
+      [100%], [3], [1], [[43.9, 100.0]], [G6 (`claude-haiku-5.5`)†],
+      [100%], [1], [3], [[20.7, 100.0]], [G6 (`mistral-large-4.0`)†],
+      table.hline(stroke: 0.5pt),
+      [*Total*], [], [*185*], [], [*of 297 two-ticket cells*],
+      table.hline(stroke: 0.8pt),
+    )
+  },
+  caption: [Two-ticket cells whose domain-level bootstrap interval collapsed to a point, with the Wilson 95% interval for the same count scored as binary. †Arm excluded from all analyses (more than 80% truncated responses).],
+) <tab3>
+

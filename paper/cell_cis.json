@@ -3478,5 +3478,133 @@
     }
    }
   }
+ },
+ "degenerate_bootstrap_sensitivity": {
+  "about": "Two-ticket cells whose bootstrap interval collapsed to a point, grouped by value and number of valid domains, with the Wilson interval for the same count scored as binary.",
+  "bootstrap_cells": 297,
+  "degenerate_cells": 185,
+  "groups": [
+   {
+    "pct": 0.0,
+    "n": 1,
+    "cells": 1,
+    "sections": [
+     "g6"
+    ],
+    "wilson_lo": 0.0,
+    "wilson_hi": 79.3
+   },
+   {
+    "pct": 0.0,
+    "n": 9,
+    "cells": 1,
+    "sections": [
+     "g6"
+    ],
+    "wilson_lo": 0.0,
+    "wilson_hi": 29.9
+   },
+   {
+    "pct": 0.0,
+    "n": 10,
+    "cells": 1,
+    "sections": [
+     "g6"
+    ],
+    "wilson_lo": 0.0,
+    "wilson_hi": 27.8
+   },
+   {
+    "pct": 0.0,
+    "n": 14,
+    "cells": 1,
+    "sections": [
+     "g7a"
+    ],
+    "wilson_lo": 0.0,
+    "wilson_hi": 21.5
+   },
+   {
+    "pct": 0.0,
+    "n": 16,
+    "cells": 27,
+    "sections": [
+     "g5b",
+     "g6",
+     "g7a"
+    ],
+    "wilson_lo": 0.0,
+    "wilson_hi": 19.4
+   },
+   {
+    "pct": 0.0,
+    "n": 24,
+    "cells": 65,
+    "sections": [
+     "g1",
+     "g2",
+     "g4a",
+     "g6",
+     "stage2_dose"
+    ],
+    "wilson_lo": 0.0,
+    "wilson_hi": 13.8
+   },
+   {
+    "pct": 100.0,
+    "n": 1,
+    "cells": 3,
+    "sections": [
+     "g6"
+    ],
+    "wilson_lo": 20.7,
+    "wilson_hi": 100.0
+   },
+   {
+    "pct": 100.0,
+    "n": 3,
+    "cells": 1,
+    "sections": [
+     "g6"
+    ],
+    "wilson_lo": 43.9,
+    "wilson_hi": 100.0
+   },
+   {
+    "pct": 100.0,
+    "n": 5,
+    "cells": 1,
+    "sections": [
+     "g6"
+    ],
+    "wilson_lo": 56.6,
+    "wilson_hi": 100.0
+   },
+   {
+    "pct": 100.0,
+    "n": 16,
+    "cells": 13,
+    "sections": [
+     "g5b",
+     "g7a"
+    ],
+    "wilson_lo": 80.6,
+    "wilson_hi": 100.0
+   },
+   {
+    "pct": 100.0,
+    "n": 24,
+    "cells": 71,
+    "sections": [
+     "g1",
+     "g2",
+     "g4a",
+     "g6",
+     "stage2_dose"
+    ],
+    "wilson_lo": 86.2,
+    "wilson_hi": 100.0
+   }
+  ]
  }
 }

@@ -259,6 +259,38 @@ def main() -> None:
 
         sys.path.remove(str(work))
 
+    # Sensitivity check for degenerate bootstrap intervals: when every domain in a
+    # two-ticket cell has the same score (always 0% or 100% here), the percentile
+    # bootstrap collapses to a point. Report the Wilson interval that the same
+    # count would get if each domain were scored as one binary outcome.
+    def walk(o, path):
+        if isinstance(o, dict) and o.get("method") == "bootstrap":
+            yield path, o
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                yield from walk(v, path + [k])
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                yield from walk(v, path + [str(i)])
+
+    groups: Dict[Tuple[float, int], Dict[str, Any]] = {}
+    n_boot_cells = 0
+    for path, c in walk(res, []):
+        n_boot_cells += 1
+        if c["lo"] != c["hi"]:
+            continue
+        if c["pct"] not in (0.0, 100.0):
+            raise AssertionError(f"degenerate bootstrap cell at {c['pct']}%: {path}")
+        g = groups.setdefault((c["pct"], c["n"]), {"pct": c["pct"], "n": c["n"], "cells": 0, "sections": set()})
+        g["cells"] += 1
+        g["sections"].add(path[0])
+    sensitivity = []
+    for (pct, n), g in sorted(groups.items()):
+        k = n if pct == 100.0 else 0
+        _, lo, hi = kb.wilson_ci(k, n)
+        sensitivity.append({"pct": pct, "n": n, "cells": g["cells"], "sections": sorted(g["sections"]),
+                            "wilson_lo": round(100 * lo, 1), "wilson_hi": round(100 * hi, 1)})
+
     doc = {
         "about": "Per-cell 95% CIs recomputed from the raw response archives by paper/compute_cell_cis.py. "
                  "Values are percentages. 'bootstrap' = domain-level percentile bootstrap (5,000 resamples, "
@@ -266,10 +298,21 @@ def main() -> None:
         "replay_reproduces_analysis_json": reproduced,
         "cells_checked_against_analysis_json": B.checked,
         "cells": res,
+        "degenerate_bootstrap_sensitivity": {
+            "about": "Two-ticket cells whose bootstrap interval collapsed to a point, grouped by value and number "
+                     "of valid domains, with the Wilson interval for the same count scored as binary.",
+            "bootstrap_cells": n_boot_cells,
+            "degenerate_cells": sum(g["cells"] for g in sensitivity),
+            "groups": sensitivity,
+        },
     }
     OUT.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     print(f"Wrote {OUT} ({B.checked} cells, all means match analysis.json)")
     print("Replay reproduces analysis.json byte-for-byte:", all(reproduced.values()))
+    d = doc["degenerate_bootstrap_sensitivity"]
+    print(f"Degenerate bootstrap intervals: {d['degenerate_cells']} of {d['bootstrap_cells']} two-ticket cells")
+    for g in d["groups"]:
+        print(f"  {g['pct']:5.1f}%  n={g['n']:>2}  cells={g['cells']:>3}  Wilson [{g['wilson_lo']}, {g['wilson_hi']}]  {', '.join(g['sections'])}")
 
 
 if __name__ == "__main__":

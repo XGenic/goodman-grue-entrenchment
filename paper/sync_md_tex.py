@@ -136,31 +136,39 @@ abs_block = abs_block[abs_block.index("#v(0.2em)") + len("#v(0.2em)"):abs_block.
 abstract_paras = [ln.strip() for ln in abs_block.strip().split("\n\n")]
 
 body = src[src.index("= Introduction"):src.index("#heading(numbering: none)[References]")]
-refs_block = src[src.index("#heading(numbering: none)[References]"):]
-refs = [ln.strip() for ln in refs_block.split("\n") if ln.strip() and not ln.startswith("#")]
+APPENDIX_MARK = "// ==== APPENDIX ===="
+refs_end = src.index(APPENDIX_MARK) if APPENDIX_MARK in src else len(src)
+refs_block = src[src.index("#heading(numbering: none)[References]"):refs_end]
+refs = [ln.strip() for ln in refs_block.split("\n") if ln.strip() and not ln.startswith(("#", "//"))]
+appendix = src[refs_end + len(APPENDIX_MARK):] if APPENDIX_MARK in src else ""
 
-# Tokenize body into blocks
-blocks = []
-i = 0
-lines_buf = []
-while i < len(body):
-    if body.startswith("#figure(", i):
-        j = bracket_end(body, i + len("#figure"), "(", ")")
-        fig = body[i:j + 1]
-        k = j + 1
-        label = None
-        m = re.match(r"\s*<([\w-]+)>", body[k:])
-        if m:
-            label = m.group(1)
-            k += m.end()
-        blocks.append(("figure", fig, label))
-        i = k
-        continue
-    nl = body.find("\n", i)
-    if nl == -1:
-        nl = len(body)
-    blocks.append(("line", body[i:nl], None))
-    i = nl + 1
+def tokenize(text):
+    """Split Typst source into figure blocks and single lines."""
+    out = []
+    i = 0
+    while i < len(text):
+        if text.startswith("#figure(", i):
+            j = bracket_end(text, i + len("#figure"), "(", ")")
+            fig = text[i:j + 1]
+            k = j + 1
+            label = None
+            m = re.match(r"\s*<([\w-]+)>", text[k:])
+            if m:
+                label = m.group(1)
+                k += m.end()
+            out.append(("figure", fig, label))
+            i = k
+            continue
+        nl = text.find("\n", i)
+        if nl == -1:
+            nl = len(text)
+        out.append(("line", text[i:nl], None))
+        i = nl + 1
+    return out
+
+
+blocks = tokenize(body)
+appendix_blocks = tokenize(appendix)
 
 
 def caption_of(fig):
@@ -318,12 +326,10 @@ $\bullet$ \texttt{zone}-only shortcut: \texttt{REJ ACC REJ ACC}
 
 
 # ---------------------------------------------------------------- emit
-def emit(fmt):
+def emit(fmt, blocks=blocks, n_fig=0, n_tab=0):
     out = []
     sec = [0, 0]
     list_kind = None
-    n_fig = 0
-    n_tab = 0
 
     def close_list():
         nonlocal list_kind
@@ -356,18 +362,21 @@ def emit(fmt):
                             cl = [c.replace("**", "") for c in cl]
                         out.append("| " + " | ".join(cl) + " |")
                         if rk == "header":
-                            aligns = ["---"] + ["---:" if n_tab == 2 or ci >= 4 else "---" for ci in range(1, ncol)]
+                            if n_tab == 3:
+                                aligns = ["---:"] * (ncol - 1) + ["---"]
+                            else:
+                                aligns = ["---"] + ["---:" if n_tab == 2 or ci >= 4 else "---" for ci in range(1, ncol)]
                             out.append("|" + "|".join(aligns) + "|")
                     out.append("")
                 else:
                     ncol = len(rows[0][1])
-                    spec = r"@{}l>{\raggedright\arraybackslash}Xcl rr@{}" if n_tab == 1 else r"@{}lrrrr@{}"
+                    spec = {1: r"@{}l>{\raggedright\arraybackslash}Xcl rr@{}", 2: r"@{}lrrrr@{}"}.get(n_tab, r"@{}rrrll@{}")
                     env = "tabularx" if n_tab == 1 else "tabular"
                     width = r"{\textwidth}" if n_tab == 1 else ""
                     out.append(r"\begin{table}[t]")
                     out.append(r"\centering\small")
                     out.append(r"\caption{" + inline(cap, "tex") + "}")
-                    out.append(r"\label{tab:" + ("studies" if n_tab == 1 else "conj") + "}")
+                    out.append(r"\label{tab:" + {1: "studies", 2: "conj"}.get(n_tab, f"t{n_tab}") + "}")
                     if n_tab == 2:
                         out.append(r"\resizebox{\textwidth}{!}{%")
                     out.append(rf"\begin{{{env}}}{width}{{{spec}}}")
@@ -404,6 +413,8 @@ def emit(fmt):
             continue
 
         line = txt.rstrip()
+        if line.lstrip().startswith(("#set ", "#show ", "//")):
+            continue
         if not line.strip():
             if list_kind is None:
                 out.append("")
@@ -462,6 +473,9 @@ def ref_key(r):
 
 body_md = emit("md")
 body_tex = emit("tex")
+# Appendix numbering continues after the body's figures (7) and tables (2).
+app_md = emit("md", appendix_blocks, n_fig=7, n_tab=2) if appendix_blocks else ""
+app_tex = emit("tex", appendix_blocks, n_fig=7, n_tab=2) if appendix_blocks else ""
 
 # ---------------------------------------------------------------- PAPER.md
 md = []
@@ -485,6 +499,9 @@ md.append("## References")
 md.append("")
 for r in refs:
     md.append(inline(r, "md"))
+    md.append("")
+if app_md:
+    md.append(re.sub(r"\n{3,}", "\n\n", app_md).strip())
     md.append("")
 md_text = "\n".join(md).rstrip() + "\n"
 md_text = re.sub(r"\n{3,}", "\n\n", md_text)
@@ -526,6 +543,7 @@ tex.append(r"\end{abstract}")
 tex.append("")
 tex.append(re.sub(r"\n{3,}", "\n\n", body_tex).strip())
 tex.append("")
+tex.append(r"\clearpage  % place all body floats before the references")
 tex.append(r"\begin{thebibliography}{99}")
 tex.append(r"\small")
 seen = set()
@@ -537,6 +555,10 @@ for r in refs:
     tex.append(r"\bibitem{" + k + "} " + inline(r, "tex"))
 tex.append(r"\end{thebibliography}")
 tex.append("")
+if app_tex:
+    tex.append(r"\appendix")
+    tex.append(re.sub(r"\n{3,}", "\n\n", app_tex).strip())
+    tex.append("")
 tex.append(r"\end{document}")
 (PAPER / "main.tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
 print(f"Wrote {PAPER / 'PAPER.md'} and {PAPER / 'main.tex'}")
