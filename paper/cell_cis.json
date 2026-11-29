@@ -1,6 +1,7 @@
 {
  "about": "Per-cell 95% CIs recomputed from the raw response archives by paper/compute_cell_cis.py. Values are percentages. 'bootstrap' = domain-level percentile bootstrap (5,000 resamples, seeded with the study's SEED); 'wilson' = Wilson score interval on binary domain outcomes.",
  "replay_reproduces_analysis_json": {
+  "stage1": true,
   "stage2": true,
   "g1": true,
   "g2": true,

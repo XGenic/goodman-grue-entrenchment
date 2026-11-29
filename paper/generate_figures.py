@@ -315,7 +315,7 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
             if v is not None:
                 mat[i, j] = v
 
-    fig, ax = plt.subplots(figsize=(TEXT_W, 7.0))
+    fig, ax = plt.subplots(figsize=(TEXT_W, 6.7))
     cmap = plt.cm.YlOrRd.copy()
     cmap.set_bad(color="#F1F3F5")
     im = ax.imshow(mat, cmap=cmap, vmin=0, vmax=100, aspect="auto")
@@ -545,7 +545,7 @@ def fig4_reasoning_dissociation(D: Dict[str, dict]) -> None:
         ci_bars(ax1, xs, imp, [CI["g2"][a]["c3_agent_proxy_implicit"] for a in arms], C_IMP)
     ax1.set_xticks([0, 1, 2, 3])
     ax1.set_xticklabels(["None /\nminimal", "Low", "Medium", "High"])
-    ax1.set_xlabel("Reasoning effort", labelpad=2)
+    ax1.set_xlabel("Reasoning-effort setting", labelpad=2)
     pct_axis(ax1, "Entrenched rule projected (%)")
     ax1.set_title("A  OpenAI effort sweeps (G2, n = 24)")
     style_axes(ax1)
@@ -588,10 +588,10 @@ def fig4_reasoning_dissociation(D: Dict[str, dict]) -> None:
     ax2.text(xp[-1], 48, "Cross-model\n(observational)", ha="center", va="top", fontsize=5.9, color=INK_SOFT)
     ax2.set_xticks(xp)
     ax2.set_xticklabels([g[0] for g in groups], fontsize=6.3)
-    ax2.set_ylabel("Change with more reasoning (pp)")
+    ax2.set_ylabel("Change at higher setting (pp)")
     ax2.set_ylim(-92, 50)
     ax2.set_yticks([-75, -50, -25, 0, 25])
-    ax2.set_title("B  Paired change with more reasoning (95% CI)")
+    ax2.set_title("B  Paired change at the higher setting (95% CI)")
     style_axes(ax2)
     h = [
         Line2D([], [], color=C_EXP, lw=4, label="Explicit disclaimer violated"),

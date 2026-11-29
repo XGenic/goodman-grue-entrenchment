@@ -2,9 +2,11 @@
 
 The analysis.json files store cell means but, for most cells, not the per-domain
 scores needed for an interval. This script replays every study offline (exactly
-as `study.py analyze` does), captures the per-domain score vectors that each
-study's own `execute()` builds, checks that every recomputed mean equals the
-value in analysis.json, and writes 95% CIs to paper/cell_cis.json.
+as `study.py analyze` does), confirms that the replay reproduces all nine
+analysis.json files (Stage 1 through G7) byte for byte, captures the per-domain
+score vectors that each study's own `execute()` builds, checks that every
+recomputed mean equals the value in analysis.json, and writes 95% CIs to
+paper/cell_cis.json. Stage 1 is replayed for verification only; no figure plots it.
 
 Method (matches Section 3.2 of the paper):
   - Two-ticket designs, whose domain scores can be 0, 0.5, or 1 (Stage 2, G1,
@@ -36,6 +38,7 @@ OUT = Path(__file__).resolve().parent / "cell_cis.json"
 N_BOOT = 5000
 
 STUDIES = {
+    "stage1": "goodman_grue",
     "stage2": "goodman_grue/stage2",
     "g1": "goodman_grue/g1_naturalistic_implicit",
     "g2": "goodman_grue/g2_reasoning_frontier",
