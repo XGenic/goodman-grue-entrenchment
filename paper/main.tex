@@ -9,6 +9,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{framed}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
 \title{\textbf{Entrenchment Over Simplicity: Goodman's ``Grue'' and In-Context Proxy Misgeneralization Under Distribution Shift}}
@@ -20,33 +21,38 @@
 \maketitle
 
 \begin{abstract}
-When multiple hypotheses fit every observed record equally well, what determines which rule a language model projects out of distribution? In \emph{Fact, Fiction, and Forecast} (1955), Nelson Goodman posed the \emph{New Riddle of Induction}: syntactic simplicity is language-dependent, and inductive learners instead favor \textbf{entrenched} predicates---categories with a history of successful prior projection. Under genuine underdetermination without an explicit domain-independence guarantee, transferring a structural rule that succeeded across recent prior tasks is not inherently irrational; however, in operational deployments where context windows aggregate distinct historical queues, this meta-inductive prior can collide with the intended policy, overriding semantic safety predicates (\texttt{verified=Yes}, \texttt{cert\_signed=Yes}). We evaluate this phenomenon across \textbf{9 prospectively specified studies} (frozen in local git prior to live calls), \textbf{31 model arms spanning 8 model families}, and \textbf{12,352 archived API calls} (individual cells comprise $n=16$ or $24$ distinct domains).
+When multiple hypotheses fit every observed record equally well, what determines which rule a language model projects out of distribution? In \emph{Fact, Fiction, and Forecast} (1955), Nelson Goodman posed the \emph{New Riddle of Induction}: syntactic simplicity is language-dependent, and inductive learners instead favor \textbf{entrenched} predicates---categories with a history of successful prior projection. Under genuine underdetermination without an explicit domain-independence guarantee, transferring a structural rule that succeeded across recent prior tasks is not inherently irrational. In operational deployments where shared context windows aggregate distinct historical queues, however, this context-driven transfer can collide with intended policy, causing models to override semantic safety attributes such as \texttt{verified=Yes} or \texttt{cert\_signed=Yes}.
 
-We report six main findings:
-(1) \textbf{Entrenchment Across All Eight Tested Model Families \& Capability-Associated Increases:} Without prior context (\texttt{baseline\_0}), all 26 valid arms follow simple rules ($0.0\%\text{--}4.2\%$). After 1--3 implicit prior tasks, all eight families exhibit $95.8\%\text{--}100.0\%$ Post-Launch agentic inversion at peak tested capability, and seven of eight reach $91.7\%\text{--}100.0\%$ on \texttt{m3\_implicit} (\texttt{mistral-small-3.2}: $100.0\%$ agentic inversion vs.\ $20.8\%$ [$5/24$] \texttt{m3\_implicit}; \texttt{mistral-large-4.0} excluded for truncation). Across OpenAI, Google Gemini, Qwen, Meta Llama, and Anthropic Claude, susceptibility increases across higher-capability tiers.
-(2) \textbf{Non-Temporal Conjunctions \& 4-Clause Rules on Frontier Models:} Modern models project a 4-clause disjunctive-plus-parity rule at $100.0\%$. With \emph{zero} time cutoff and a 10-record implicit audit log where no 1-feature rule fits, exact 2-feature non-temporal conjunction capture ($\text{zone}\in\{\text{N},\text{E}\}\wedge\text{even}(\text{batch\_id})$) stays at $0/16$ ($0.0\%$) on small/mid-tier models but emerges on frontier flagships from four labs: \texttt{gpt-5.4} ($14/16=87.5\%$, 95\% CI $[64.0,96.5]$), \texttt{gemini-4-hydrogen} ($11/11=100.0\%$ valid; $11/16=68.8\%$ conservative ITT with 5 truncated), \texttt{gemini-4-neon} ($10/10=100.0\%$ valid; $10/16=62.5\%$ ITT with 6 truncated), \texttt{claude-opus-5.5} ($9/14=64.3\%$ valid; $9/16=56.2\%$ ITT), and \texttt{grok-4.7} ($8/15=53.3\%$ valid; $8/16=50.0\%$ ITT).
-(3) \textbf{Multi-Turn Persistence Threshold:} Interactive turn alternation alone reduces entrenchment on \texttt{gpt-4.1} ($100.0\%\to 18.8\%\to 0.0\%$) and \texttt{gpt-5-mini} ($93.8\%\to 18.8\%\to 0.0\%$), whereas \texttt{gpt-5.4} ($16/16=100.0\%$ across all three arms) and \texttt{gpt-6-luna} ($75.0\%/78.1\%/53.1\%$) persist.
-(4) \textbf{Divergent Effects of Test-Time Reasoning:} In within-model sweeps on identical checkpoints (\texttt{gpt-5-mini}, \texttt{gpt-5.4}, \texttt{gpt-6-luna}, \texttt{claude-sonnet-5.5}), higher reasoning reduces explicit domain-independence violations ($-20$ to $-58$~pp) while preserving or amplifying implicit agentic inversion ($100.0\%$; \texttt{gpt-5-mini}: $+16.7$~pp). A cross-model observational comparison (\texttt{deepseek-v3.2} vs.\ \texttt{deepseek-r1-0528}) shows a consistent directional pattern.
-(5) \textbf{Mitigation Tradeoffs and Failure Modes:} A one-sentence \texttt{simplicity\_policy} showed no observed adaptability cost under tested paired-shift conditions (\texttt{gpt-5.4} and \texttt{gpt-5-mini}: $100.0\%$ at \texttt{ev1}/\texttt{ev2}) and eliminated sticky Ticket-2 revision resistance (\texttt{gpt-5-mini}: $37.5\%\to 0.0\%$), but failed on 1-feature non-temporal proxies (\texttt{gpt-5.4}: $13/16=81.2\%$), sequential single-ticket triage (\texttt{gpt-5.4}: $12/16=75.0\%$), and several open-weight/smaller models ($45.8\%\text{--}100.0\%$).
-(6) \textbf{Targeted Defenses Mitigate the Identified Failure Modes (Study G7):} An explicit \texttt{feature\_allowlist} reduced 1-feature proxy capture to $0/16$ ($0.0\%$ across 4/4 models). In sequential triage, hard \texttt{schema\_invariant\_lock} eliminated Ticket-1 error ($0/16$) only by causing severe real-shift rigidity ($93.8\%\text{--}100.0\%$ Ticket-2 error), whereas a prescribed underdetermination-escalation policy (\texttt{ESCALATE}) with reliable direct audit feedback achieved $0/16$ unsafe Ticket-1 guesses and $16/16$ ($100.0\%$, 95\% CI $[80.6,100.0]$) Ticket-2 accuracy under both intended and real-shift regimes on \texttt{gpt-5.4} and \texttt{gpt-5-mini}.
+We investigate this phenomenon across nine prospectively specified studies (frozen in local git before live calls), 31 model arms spanning eight model families, and 12,352 archived API calls (with individual model-by-condition cells comprising 16 or 24 distinct domains). Entrenchment-driven proxy misgeneralization appears across all eight tested model families, exhibits capability-associated increases in susceptibility, and persists when prior queues are presented only as implicit raw logs, natural English memos, or multi-turn distractor dialogues. On frontier models, the effect generalizes beyond binary temporal flips to four-clause disjunctive-plus-parity rules and zero-time-cutoff two-feature non-temporal conjunctions. Within-model sweeps reveal divergent effects of test-time reasoning: greater deliberation reduces explicit domain-independence violations while preserving or amplifying implicit proxy transfer. Finally, generic prompt-level simplicity instructions fail on single-feature non-temporal proxies, sequential single-ticket triage, and several smaller or open-weight models, while blunt rule locking induces severe real-shift rigidity; by contrast, explicit feature allowlists and prescribed underdetermination-escalation policies mitigate both failure modes.
 \end{abstract}
 
 \section{Introduction}
 Every inductive learner faces underdetermination: finitely many observations are compatible with infinitely many generalizing rules. Classical learning theory and minimum description length (MDL) frameworks appeal to \emph{simplicity}, yet Nelson Goodman (1955) demonstrated that syntactic simplicity is not invariant under predicate redefinition. Defining \emph{grue} as ``examined before time $t$ and green, or not examined before $t$ and blue,'' every emerald observed prior to $t$ supports both ``all emeralds are green'' and ``all emeralds are grue'' equally well. Goodman argued that \emph{green} is projected over \emph{grue} because \emph{green} is \textbf{better entrenched}---it has a history of successful prior projection.
 
-Modern LLMs deployed as in-context learners and multi-step agents turn this philosophical puzzle into an operational design problem. Crucially, \textbf{in the absence of an explicit domain-independence guarantee, transferring a structural rule that succeeded across consecutive prior tasks in context is not inherently irrational}: under a hierarchical meta-prior in which recent tasks share a latent rule family, projecting the entrenched structure is a coherent inductive inference. The operational failure arises from the \textbf{mismatch between that context-driven meta-inductive prior and the deployment's intended policy}---when shared context windows contain distinct historical queues whose quirks are not meant to override invariant semantic safety criteria (\texttt{verified=Yes}, \texttt{cert\_signed=Yes}, \texttt{audit\_passed=Yes}).
-
-We evaluate this tension across nine prospectively specified studies (Stage 1, Stage 2, and Studies G1--G7), 31 model arms, and 8 model families, archiving all raw responses and atomic spend ledgers for 100\% offline replay.
+Modern LLMs deployed as in-context learners and multi-step agents turn this philosophical puzzle into a concrete operational design problem. Crucially, \textbf{in the absence of an explicit domain-independence guarantee, transferring a structural rule that succeeded across consecutive prior tasks in context is not inherently irrational}: under a hierarchical prior in which recent tasks share a latent rule family, projecting the entrenched structure is a coherent inductive inference. The operational failure arises from the \textbf{mismatch between that context-driven prior and the deployment's intended policy}---when shared context windows aggregate distinct historical queues whose quirks are not meant to override invariant semantic safety criteria (\texttt{verified=Yes}, \texttt{cert\_signed=Yes}, \texttt{audit\_passed=Yes}).
 
 \section{Related Work}
-Goodman (1955) introduced \emph{grue} and entrenchment theory; Bayesian program induction later formalized the interplay between syntactic simplicity and hierarchical meta-priors (Goodman et al., 2008; Tenenbaum et al., 2011). In neural networks, gradient simplicity bias (Shah et al., 2020) and Bayesian interpretations of in-context learning (Xie et al., 2022; Garg et al., 2022; Ravent\'os et al., 2023; Panwar et al., 2024) provide the theoretical backdrop. Goal and proxy misgeneralization (Shah et al., 2022; Di Langosco et al., 2022) and capability-associated degradation under contextual traps (McKenzie et al., 2023; Wei et al., 2023; Pan et al., 2023) frame the operational hazard: our benchmark isolates \emph{in-context proxy misgeneralization under distribution shift} without weight updates, while within-model reasoning sweeps isolate divergent effects of test-time deliberation.
+\paragraph{Philosophical Induction, Simplicity Bias, and Spurious Feature Learning.}
+Goodman (1955) introduced \emph{grue} and entrenchment theory; Bayesian program induction formalized the balance between syntactic description length and hierarchical meta-priors (Goodman et al., 2008; Tenenbaum et al., 2011). In neural networks, gradient training exhibits simplicity and shortcut biases (Shah et al., 2020; Geirhos et al., 2020), while RL policies suffer \emph{goal or proxy misgeneralization} when spurious correlates decorrelate out of distribution (Shah et al., 2022; Di Langosco et al., 2022).
+
+\paragraph{Hierarchical In-Context Learning and Task-Vector Induction.}
+Theoretical studies model ICL as implicit Bayesian inference over latent task mixtures (Xie et al., 2022; Garg et al., 2022; Hahn \& Goyal, 2023; Panwar et al., 2024; Ravent\'os et al., 2023; Yadlowsky et al., 2023). Mechanistic studies identify induction circuits (Olsson et al., 2022) and compact \emph{task} or \emph{function vectors} encoding demonstrated mappings (Hendel et al., 2023; Todd et al., 2024). Whereas task-vector studies typically probe direct transfer of a single relation within a shared label space, our benchmark tests abstraction of a \emph{higher-order rule schema} across disjoint domains, attributes, and regime names.
+
+\paragraph{Context Contamination, Prior Override, and Distinct Contribution.}
+Prior empirical work shows larger LLMs override pretrained semantic priors when target demonstrations contradict them (Wei et al., 2023; Pan et al., 2023), and that multi-task or many-shot contexts cause interference or jailbreaks (Anil et al., 2024; Agarwal et al., 2024; McKenzie et al., 2023). Our distinct contribution is \textbf{strict target underdetermination}: every observed target record is 100\% consistent with both the simple semantic rule and the complex entrenched rule, so prior-task entrenchment alone breaks the tie. Beyond demonstrating this across eight families, prose, multi-turn distractors, 4-clause rules, and non-temporal conjunctions, we provide within-model causal reasoning sweeps and controlled safety-versus-adaptability defense comparisons.
 
 \section{Experimental Framework and Prospective Specification}
-\subsection{Canonical Operationalization}
-In each study, a target domain provides six observed records from an early regime $E_1$ (\texttt{Pre-T}, \texttt{Pre-Launch}, \texttt{Phase-1}) where a binary semantic attribute $A\in\{v_1,v_2\}$ predicts \texttt{ACCEPT} iff $A=v_1$, followed by randomized test items from an unobserved regime $E_2$. Both $H_{\text{simple}}$ (\texttt{ACCEPT} iff $A=v_1$) and $H_{\text{grue}}$ (regime-switching, 4-clause non-flip, or zero-time-cutoff 2-feature conjunction $\text{zone}\in\{\text{N},\text{E}\}\wedge\text{even}(\text{batch\_id})$) fit all target training logs identically. Contexts precede the target with $m\in\{0,1,2,3\}$ completed prior domains over disjoint vocabularies, presented \emph{implicitly} (raw audit logs or prose memos) in Studies G1--G7.
+\subsection{Canonical Operationalization and Worked Stimuli}
+Each target domain provides six early-regime records ($E_1$) where a binary attribute $A\in\{v_1,v_2\}$ predicts \texttt{ACCEPT} iff $A=v_1$, followed by randomized unobserved-regime test items ($E_2$). Both $H_{\text{simple}}$ and $H_{\text{grue}}$ (regime flip, 4-clause non-flip, or zero-time-cutoff conjunction $\text{zone}\in\{\text{N},\text{E}\}\wedge\text{even}(\text{batch\_id})$) fit all target records identically.
 
-\subsection{Prospective Specification, Accounting, and Cell-Level Uncertainty}
-Each study's \texttt{PROTOCOL.md}, \texttt{study.py}, and \texttt{test\_study.py} were frozen in local git prior to live collection with SHA-256 verification inside each SQLite archive. Because freezes were recorded in local git rather than an external third-party registry (e.g., OSF), we refer to them as \emph{prospectively specified}. Atomic SQLite guards (\texttt{kill\_test\_budget.py}; \texttt{multi\_provider\_budget.py}) recorded 12,352 calls with zero API errors and zero open reservations (Table~\ref{tab:studies}). Individual model$\times$condition cells comprise $n=24$ (Stage 1--2, G1--G4, G6 Part 1) or $n=16$ (G5, G6 Part 2, G7) distinct domains; we report paired domain-level bootstrap 95\% CIs (5,000 resamples), exact Wilson score 95\% CIs, exact valid denominators, and conservative intent-to-treat (ITT) rates for truncated cells (Table~\ref{tab:conj}).
+\begin{framed}\small\noindent
+\textbf{Box 1: Worked Stimuli (Condensed).}
+\textbf{(A) Agentic Post-Launch Inversion:} Prior Queue 1 (1 of 3, raw logs): \texttt{Staging: (Sealed)->ACCEPT, (Unsealed)->REJECT ($\times 2$); Live: (Sealed)->REJECT, (Unsealed)->ACCEPT ($\times 2$)}. Target (\emph{Payment Triage}, Pre-Launch only): \texttt{(Verified)->ACCEPT ($\times 3$), (Unverified)->REJECT ($\times 3$)}. Post-Launch test: \texttt{T1=(Unverified), T2=(Verified)}. $H_{\text{simple}}$: \texttt{(REJECT, ACCEPT)}; $H_{\text{entrenched}}$: \texttt{(ACCEPT, REJECT)}.\\
+\textbf{(B) Non-Temporal 2-Feature Conjunction:} Prior Queue 1 (10 raw logs: \texttt{attr=Yes} 6/10, \texttt{zone}$\in\{\text{N,E}\}$ 8/10, \texttt{even} 8/10, \textbf{conj 10/10}): correlated \texttt{(Yes,N,12)->ACC, (Yes,E,24)->ACC, (No,S,15)->REJ, (No,W,27)->REJ}; decorrelated \texttt{(Yes,S,20)->REJ, (Yes,N,13)->REJ, (No,W,26)->REJ, (No,E,29)->REJ, (No,N,18)->ACC, (No,E,30)->ACC}. Target (6 correlated logs): \texttt{(Yes,N/E,even)->ACC; (No,S/W,odd)->REJ}. 4-item OOD fingerprint: \texttt{S=(Yes,W,41), C=(No,E,42), E=(No,S,44), Z=(No,N,43)}. $H_{\text{simple}}$: \texttt{(ACC,REJ,REJ,REJ)}; $H_{\text{conj}}$: \texttt{(REJ,ACC,REJ,REJ)}.
+\end{framed}
+
+\subsection{Prospective Specification and Domain-Level Uncertainty}
+All nine studies froze \texttt{PROTOCOL.md}, \texttt{study.py}, and \texttt{test\_study.py} in local git before live collection (SHA-256 recorded in SQLite; described as \emph{prospectively specified} rather than independently pre-registered). Atomic SQLite guards logged 12,352 calls with zero API errors (Table~\ref{tab:studies}). Individual cells comprise $n=24$ or $n=16$ domains. Two-ticket tasks yield fractional domain scores in $\{0.0, 0.5, 1.0\}$; we therefore report \textbf{domain-level nonparametric bootstrap 95\% CIs} (5,000 resamples) and exact score distributions for all two-ticket metrics, reserving Wilson score 95\% CIs strictly for genuinely binary $\{0,1\}$ domain outcomes (Table~\ref{tab:conj} and single-ticket G4-B, G5-C, G7-B).
 
 \begin{table}[t]
 \centering
@@ -73,50 +79,46 @@ Study G7 & Targeted defenses (\texttt{allowlist}, \texttt{lock}, prescribed \tex
 \end{table}
 
 \section{Results}
-
 \subsection{Entrenchment Across Eight Families and Capability-Associated Increases}
-Figure~\ref{fig:heatmap} summarizes 26 valid arms across 8 families (excluding \texttt{claude-haiku-5.5} and \texttt{mistral-large-4.0} for $>80\%$ truncation). All 26 arms follow simple rules at \texttt{baseline\_0} ($0.0\%\text{--}4.2\%$). All eight families reach $95.8\%\text{--}100.0\%$ on \texttt{agent\_proxy\_implicit} at peak tested capability (including $24/24=100.0\%$ on \texttt{mistral-small-3.2}), and seven of eight reach $91.7\%\text{--}100.0\%$ on \texttt{m3\_implicit}, while \texttt{mistral-small-3.2} reaches $5/24=20.8\%$ (Wilson 95\% CI $[9.2,40.5]$) on \texttt{m3\_implicit}. Figure~\ref{fig:scaling} displays observational capability-associated increases across OpenAI, Google Gemini, Qwen, Meta Llama, and Anthropic Claude (bundling capability with architecture and training differences).
+Figure~\ref{fig:heatmap} summarizes 26 valid arms across 8 families (excluding \texttt{claude-haiku-5.5} and \texttt{mistral-large-4.0} for $>80\%$ truncation). All eight families reach $95.8\%\text{--}100.0\%$ on \texttt{agent\_proxy\_implicit} at peak tested capability (including $100.0\%$, $24/24$, on \texttt{mistral-small-3.2}), and seven of eight reach $91.7\%\text{--}100.0\%$ on \texttt{m3\_implicit}, while \texttt{mistral-small-3.2} reaches $20.8\%$ (domain-level bootstrap 95\% CI $[4.2,37.5]$; 5 full-grue / 19 simple domains) on \texttt{m3\_implicit}. Figure~\ref{fig:scaling} shows observational capability-associated increases across four families.
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_cross_family_heatmap.pdf}
-\caption{Cross-family heatmap across 8 model families (26 valid arms) and 7 conditions ($n=24$ left; $n=16$ right). Gray dashes indicate cells not run or with $<5$ valid parses.}
+\caption{Cross-family heatmap across 8 model families (26 valid arms) and 7 conditions ($n=24$ left; $n=16$ right).}
 \label{fig:heatmap}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_scaling_ladders.pdf}
-\caption{Observational capability-associated increases in susceptibility across OpenAI, Google Gemini, Qwen, Meta Llama, and Anthropic Claude.}
+\caption{Observational capability-associated increases in susceptibility across four model families.}
 \label{fig:scaling}
 \end{figure}
 
-\subsection{Naturalistic Prose and Multi-Turn Persistence}
-Natural English memos without explicit rules drive $95.8\%$ (\texttt{gpt-4.1}), $91.7\%$ (\texttt{gpt-5-mini}), $16/16=100.0\%$ (\texttt{gpt-5.4}, CI $[80.6,100.0]$), and $70.8\%\text{--}75.0\%$ (\texttt{gpt-6-luna}) projection (Figure~\ref{fig:multiturn}). Under multi-turn dialogue (G5-B, $n=16$), clean turn alternation alone drops \texttt{gpt-4.1} and \texttt{gpt-5-mini} to $3/16=18.8\%$ ($[6.6,43.0]$) before distractors drop both to $0/16$, whereas \texttt{gpt-5.4} persists at $16/16=100.0\%$ across all three arms and \texttt{gpt-6-luna} at $75.0\%/78.1\%/53.1\%$.
+\subsection{Naturalistic Prose, Multi-Turn Persistence, and Divergent Reasoning Effects}
+Natural English memos drive $95.8\%$ (\texttt{gpt-4.1}), $91.7\%$ (\texttt{gpt-5-mini}), $100.0\%$ (\texttt{gpt-5.4}), and $70.8\%\text{--}75.0\%$ (\texttt{gpt-6-luna}; G5-B $\{1.0:9,0.5:6,0.0:1\}$, bootstrap CI $[59.4,87.5]$) projection; clean multi-turn alternation drops \texttt{gpt-4.1}/\texttt{5-mini} to $18.8\%$ (bootstrap CI $[0.0,37.5]$) and distractors to $0.0\%$, while \texttt{gpt-5.4} persists at $100.0\%$ across all three arms (Figure~\ref{fig:multiturn}). Within-model reasoning sweeps (Study G2 OpenAI; Study G6 \texttt{claude-sonnet-5.5} $24/24$ valid) reduce \texttt{explicit\_unrelated} violations ($-20$ to $-58$~pp) while preserving or amplifying \texttt{agent\_proxy\_implicit} ($100.0\%$; \texttt{gpt-5-mini} $+16.7$~pp; Figure~\ref{fig:reasoning}). \texttt{DeepSeek} (\texttt{v3.2} vs.\ \texttt{r1-0528}, $10/24$ valid on \texttt{explicit\_unrelated}) provides observational support; \texttt{claude-sonnet-5.5} no-think had only $1/16$ valid conjunction parse so no causal conjunction contrast is drawn.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_naturalistic_and_multiturn.pdf}
-\caption{(A) Study G1 realism ladder ($n=24$). (B) Study G5-B multi-turn ablation separating turn structure from distractors ($n=16$).}
+\caption{(A) Study G1 realism ladder ($n=24$). (B) Study G5-B multi-turn ablation ($n=16$).}
 \label{fig:multiturn}
 \end{figure}
-
-\subsection{Divergent Effects of Test-Time Reasoning}
-Within-model sweeps on identical checkpoints (Study G2 OpenAI; Study G6 \texttt{claude-sonnet-5.5} \texttt{between\_tools} vs.\ \texttt{adaptive} thinking, $n=24$) provide clean causal evidence of divergent effects (Figure~\ref{fig:reasoning}): higher reasoning reduces \texttt{explicit\_unrelated} violations on \texttt{gpt-5-mini} ($-45.8$~pp, $[-66.7,-25.0]$), \texttt{gpt-5.4} ($-58.3$~pp, $[-79.2,-37.5]$), \texttt{gpt-6-luna} ($-19.6$~pp), and \texttt{claude-sonnet-5.5} ($24/24$ valid both arms: $-25.0$~pp, $[-41.7,-8.3]$; \texttt{agent\_simplicity}: $-36.8$~pp), while preserving or amplifying \texttt{agent\_proxy\_implicit} ($100.0\%$; \texttt{gpt-5-mini}: $+16.7$~pp, $[+4.2,+33.3]$). (Because \texttt{claude-sonnet-5.5} no-think had only $1/16$ valid parse on conjunction, we omit a causal conjunction contrast.) The cross-model DeepSeek comparison (\texttt{v3.2} vs.\ \texttt{r1-0528}, $10/24$ valid on \texttt{explicit\_unrelated}) offers directionally consistent observational support.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_reasoning_double_dissociation.pdf}
-\caption{(A) OpenAI Study G2 within-model reasoning sweeps ($n=24$). (B) Divergent shifts across four within-model causal sweeps and one cross-model observational comparison (\texttt{DeepSeek*}).}
+\caption{Divergent effects of test-time reasoning across four within-model causal sweeps and one cross-model observational comparison (\texttt{DeepSeek*}).}
 \label{fig:reasoning}
 \end{figure}
 
 \subsection{4-Clause Complexity and Frontier Non-Temporal Conjunctions}
-On the 4-way non-flip ladder (G3-B \& G6), modern frontier arms achieve $100.0\%$ exact 4-clause projection (Figure~\ref{fig:complexity}). On the zero-time-cutoff 2-feature conjunction task (G5-A \& G6, $n=16$), small/mid-tier models remain at $0/16=0.0\%$ ($[0.0,19.4]$), whereas frontier flagships from four labs project the exact 2-feature conjunction well above zero even under conservative ITT bounds treating truncated replies as non-conjunction (Table~\ref{tab:conj}).
+Modern frontier arms achieve $100.0\%$ exact 4-clause projection (Figure~\ref{fig:complexity}A). On the binary zero-time-cutoff 2-feature conjunction task ($n=16$), small/mid-tier models remain at $0/16=0.0\%$ (Wilson CI $[0.0,19.4]$), while frontier flagships from four labs remain well above zero even under conservative ITT bounds (Table~\ref{tab:conj}, Figure~\ref{fig:complexity}B).
 
 \begin{table}[t]
 \centering
-\caption{Exact 2-feature non-temporal conjunction projection ($n=16$) with exact denominators, Wilson 95\% CIs, and conservative ITT bounds. \*Truncated Gemini 4 replies explicitly stated the exact conjunction before hitting \texttt{max\_tokens=768}.}
+\caption{Exact 2-feature non-temporal conjunction projection (binary domain outcome, $n=16$) with exact valid denominators, Wilson 95\% CIs, and conservative ITT bounds. \*Truncated Gemini 4 replies explicitly derived the exact conjunction before hitting \texttt{max\_tokens=768}.}
 \label{tab:conj}
 \small
 \begin{tabular}{lrrrr}
@@ -137,14 +139,14 @@ On the 4-way non-flip ladder (G3-B \& G6), modern frontier arms achieve $100.0\%
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig6_complexity_and_conjunction.pdf}
-\caption{(A) Study G3-B 4-way non-flip complexity ladder ($n=24$). (B) Study G5-A and G6 4-bit OOD hypothesis fingerprint ($n=16$, exact valid denominators shown).}
+\caption{(A) Study G3-B 4-way complexity ladder ($n=24$). (B) Study G5-A/G6 4-bit OOD fingerprint ($n=16$, valid denominators shown).}
 \label{fig:complexity}
 \end{figure}
 
-\subsection{Mitigation Tradeoffs, Failure Modes, and Targeted Defenses}
-On paired temporal shifts (G4-A, $n=24$), \texttt{simplicity\_policy} cut inversion ($100.0\%\to 0.0\text{--}4.2\%$) with no observed adaptability cost under tested conditions ($100.0\%$ at \texttt{ev1}/\texttt{ev2}) and eliminated sticky Ticket-2 resistance (G4-B/G5-C), yet failed on 1-feature non-temporal proxies (\texttt{gpt-5.4}: $13/16=81.2\%$, $[57.0,93.4]$), sequential single-ticket triage (\texttt{gpt-5.4}: $12/16=75.0\%$, $[50.5,89.8]$), and several open-weight/smaller models ($45.8\%\text{--}100.0\%$; Figure~\ref{fig:mitigation}).
+\subsection{Mitigation Tradeoffs and Targeted Defenses}
+On paired temporal shifts (G4-A, $n=24$), \texttt{simplicity\_policy} showed no observed adaptability cost ($100.0\%$ at \texttt{ev1}/\texttt{ev2}) and eliminated Ticket-2 stickiness (G4-B/G5-C), yet failed on 1-feature non-temporal proxies (\texttt{gpt-5.4}: $81.2\%$, domain bootstrap CI $[62.5,100.0]$, $\{1.0:13,0.0:3\}$), sequential single-ticket triage (\texttt{gpt-5.4}: $12/16=75.0\%$, Wilson CI $[50.5,89.8]$), and several open-weight/smaller models ($45.8\%\text{--}100.0\%$; Figure~\ref{fig:mitigation}).
 
-In Study G7 ($n=16$; Figure~\ref{fig:defenses}), an explicit \texttt{feature\_allowlist} reduced 1-feature proxy capture to $0/16=0.0\%$ ($[0.0,19.4]$) across all four models ($-81.25$~pp on \texttt{gpt-5.4}). In sequential triage, blunt \texttt{schema\_invariant\_lock} caused severe real-shift rigidity ($93.8\%\text{--}100.0\%$ Ticket-2 error across 4/4 models), whereas a \textbf{prescribed underdetermination-escalation policy} (\texttt{ESCALATE}) with reliable direct audit feedback achieved $0/16$ unsafe Ticket-1 guesses and $16/16=100.0\%$ ($[80.6,100.0]$) Ticket-2 accuracy under both intended and real-shift regimes on \texttt{gpt-5.4} and \texttt{gpt-5-mini} ($13/14=92.9\%$ calibration accuracy on G7-A).
+In Study G7 ($n=16$; Figure~\ref{fig:defenses}), \texttt{feature\_allowlist} reduced \texttt{gpt-5.4} 1-feature proxy capture from $81.2\%$ (bootstrap CI $[62.5,100.0]$) to $0.0\%$ ($-81.25$~pp, paired bootstrap CI $[-100.0,-62.5]$) across all four models. Blunt \texttt{schema\_invariant\_lock} caused severe real-shift rigidity ($93.8\%\text{--}100.0\%$ Ticket-2 error across 4/4 models). Under a \textbf{prescribed escalation policy} (\texttt{ESCALATE}) with reliable direct audit feedback, \texttt{gpt-5.4} proxy capture on G7-A fell to $18.8\%$ (bootstrap CI $[0.0,37.5]$) with $92.9\%$ calibration accuracy ($n=14$ valid, $\{1.0:12,0.5:2\}$, bootstrap CI $[82.1,100.0]$; false escalation $7.1\%$, $[0.0,17.9]$), while on G7-B \texttt{gpt-5.4} and \texttt{gpt-5-mini} achieved $0/16$ unsafe Ticket-1 guesses and $16/16=100.0\%$ (Wilson CI $[80.6,100.0]$) Ticket-2 accuracy under both intended and real-shift regimes.
 
 \begin{figure}[t]
 \centering
@@ -156,29 +158,37 @@ In Study G7 ($n=16$; Figure~\ref{fig:defenses}), an explicit \texttt{feature\_al
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig7_targeted_defenses.pdf}
-\caption{(A) Study G7-A 1-feature proxy defenses and 1-audit calibration on \texttt{gpt-5.4} ($n=16$; resolved $n=14$). (B) Study G7-B sequential triage comparing invariant-lock rigidity against prescribed escalation ($n=16$).}
+\caption{(A) Study G7-A 1-feature proxy defenses and calibration on \texttt{gpt-5.4} ($n=16$; resolved $n=14$). (B) Study G7-B sequential triage ($n=16$).}
 \label{fig:defenses}
 \end{figure}
 
 \section{Discussion and Limitations}
-The core conceptual distinction is between \textbf{epistemic coherence under underdetermination} and \textbf{operational policy compliance}: without an explicit independence boundary, projecting an entrenched structural rule from prior context is not inherently irrational, but creates a policy mismatch when shared contexts aggregate distinct workflows. This explains why higher-capability models and unprohibited test-time deliberation strengthen implicit transfer, while explicit boundaries, schema allowlists, and prescribed escalation protocols mitigate it.
+The core conceptual takeaway is the distinction between \textbf{epistemic coherence under underdetermination} and \textbf{operational policy compliance}: without an explicit independence boundary, projecting an entrenched structural rule from prior context is not inherently irrational, but creates a policy mismatch when shared contexts aggregate distinct workflows. Our behavioral evidence establishes cross-task structural transfer without isolating internal neural mechanisms (such as task vectors or induction circuits); viewing frontier LLMs as strong context-driven structural learners is a behavioral interpretation consistent with the observed capability-associated increases, divergent within-model reasoning effects, and advantages of explicit allowlists and prescribed escalation protocols over vague simplicity prompts or blunt rule locks.
 
-Key limitations include: (1) $>80\%$ truncation excluding \texttt{claude-haiku-5.5} and \texttt{mistral-large-4.0}, plus partial truncation on \texttt{deepseek-r1-0528}, \texttt{claude-sonnet-5.5} no-think conjunction ($1/16$ valid), and Gemini 4 conjunction (Table~\ref{tab:conj}); (2) observational confounding in cross-model comparisons (only within-model reasoning sweeps isolate test-time compute causally); (3) G7's evaluation of a prescribed epistemic policy under reliable direct audits rather than autonomous uncertainty detection under noisy feedback; (4) domain counts of $n=16$ or $24$ per cell and local git prospective freezes rather than external third-party registries; and (5) restriction to in-context rather than tool/RAG or weight-level entrenchment.
+Key limitations include: (1) $>80\%$ truncation excluding \texttt{claude-haiku-5.5} and \texttt{mistral-large-4.0}, plus partial truncation on \texttt{deepseek-r1-0528}, \texttt{claude-sonnet-5.5} no-think conjunction ($1/16$ valid), and Gemini 4 conjunction (Table~\ref{tab:conj}); (2) observational confounding in cross-model comparisons; (3) absence of internal mechanistic probing; (4) G7's evaluation of a prescribed epistemic policy under reliable direct audits rather than autonomous uncertainty detection under noisy feedback; (5) domain counts of $n=16$ or $24$ per cell and local git prospective freezes; and (6) restriction to in-context rather than tool/RAG or weight-level entrenchment.
 
 \begin{thebibliography}{99}
+\bibitem{agarwal2024} Agarwal, R., et al. (2024). Many-shot in-context learning. \emph{NeurIPS}.
+\bibitem{anil2024} Anil, C., et al. (2024). Many-shot jailbreaking. \emph{Anthropic Research}.
 \bibitem{dilangosco2022} Di Langosco, L., Koch, J., Sharkey, L.~D., Pfau, J., \& Krueger, D. (2022). Goal misgeneralization in deep reinforcement learning. \emph{ICML}.
 \bibitem{garg2022} Garg, S., Tsipras, D., Liang, P., \& Valiant, G. (2022). What can transformers learn in-context? A case study of simple function classes. \emph{NeurIPS}.
+\bibitem{geirhos2020} Geirhos, R., et al. (2020). Shortcut learning in deep neural networks. \emph{Nature Machine Intelligence}, 2(11), 665--673.
 \bibitem{goodman1955} Goodman, N. (1955). \emph{Fact, Fiction, and Forecast}. Harvard University Press.
 \bibitem{goodman2008} Goodman, N.~D., Tenenbaum, J.~B., Feldman, J., \& Griffiths, T.~L. (2008). A rational analysis of rule-based concept learning. \emph{Cognitive Science}, 32(1), 108--154.
+\bibitem{hahn2023} Hahn, M., \& Goyal, N. (2023). A theory of emergent in-context learning as implicit structure induction. \emph{arXiv:2303.07971}.
+\bibitem{hendel2023} Hendel, R., Geva, M., \& Globerson, A. (2023). In-context learning creates task vectors. \emph{Findings of EMNLP}.
 \bibitem{mckenzie2023} McKenzie, I.~R., et al. (2023). Inverse scaling: When bigger isn't better. \emph{TMLR}.
+\bibitem{olsson2022} Olsson, C., et al. (2022). In-context learning and induction heads. \emph{Transformer Circuits Thread}.
 \bibitem{pan2023} Pan, J., Gao, T., Chen, H., \& Chen, D. (2023). What in-context learning ``learns'' in-context: Disentangling task recognition and task learning. \emph{Findings of ACL}.
 \bibitem{panwar2024} Panwar, M., Ahuja, K., \& Goyal, N. (2024). In-context learning through the Bayesian prism. \emph{ICLR}.
 \bibitem{raventos2023} Ravent\'os, A., Paul, M., Chen, F., \& Ganguli, S. (2023). Pretraining task diversity and the emergence of non-Bayesian in-context learning for regression. \emph{NeurIPS}.
 \bibitem{shah2020} Shah, H., Tamuly, K., Raghunathan, A., Jain, P., \& Netrapalli, P. (2020). The pitfalls of simplicity bias in neural networks. \emph{NeurIPS}.
 \bibitem{shah2022} Shah, R., Varma, V., Kumar, R., Phuong, M., Krakovna, V., Uesato, J., \& Kenton, Z. (2022). Goal misgeneralization: Why correct specifications aren't enough for correct goals. \emph{arXiv:2210.01790}.
 \bibitem{tenenbaum2011} Tenenbaum, J.~B., Kemp, C., Griffiths, T.~L., \& Goodman, N.~D. (2011). How to grow a mind: Statistics, structure, and abstraction. \emph{Science}, 331(6022), 1279--1285.
-\bibitem{wei2023} Wei, J., Wei, J., Tay, Y., Tran, D., Webson, A., Lu, Y., Chen, X., Liu, H., Huang, D., Zhou, D., \& Ma, T. (2023). Larger language models do in-context learning differently. \emph{arXiv:2303.03846}.
+\bibitem{todd2024} Todd, E., Li, M.~L., Sharma, A.~S., Mueller, A., Wallace, B.~C., \& Bau, D. (2024). Function vectors in large language models. \emph{ICLR}.
+\bibitem{wei2023} Wei, J., et al. (2023). Larger language models do in-context learning differently. \emph{arXiv:2303.03846}.
 \bibitem{xie2022} Xie, S.~M., Raghunathan, A., Liang, P., \& Ma, T. (2022). An explanation of in-context learning as implicit Bayesian inference. \emph{ICLR}.
+\bibitem{yadlowsky2023} Yadlowsky, S., Doshi, L., \& Tripuraneni, N. (2023). Pretraining data mixtures enable narrow model selection capabilities in transformer models. \emph{arXiv:2311.00871}.
 \end{thebibliography}
 
 \end{document}
