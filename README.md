@@ -58,6 +58,8 @@ python3 goodman_grue/g6_cross_family_replication/study.py analyze
 
 ---
 
-## Planned Next Steps (Pre-Preprint)
+## Preprint & Reproducible Figures
 
-1. **Preprint & Figures:** Generate publication-ready reproducible figures and manuscript directly from the 8 frozen `analysis.json` artifacts (`31` model arms across `8` families, `11,584` archived calls).
+- **Manuscript (Markdown):** [`paper/preprint.md`](paper/preprint.md)
+- **Manuscript (arXiv-ready LaTeX):** [`paper/main.tex`](paper/main.tex)
+- **Reproducible Figure Pipeline:** [`paper/generate_figures.py`](paper/generate_figures.py) → 6 vector PDF + 300-DPI PNG figures in [`paper/figures/`](paper/figures/) generated strictly from the 8 frozen `analysis.json` files.
