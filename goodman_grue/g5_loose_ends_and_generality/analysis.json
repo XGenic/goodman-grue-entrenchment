@@ -1,0 +1,464 @@
+{
+  "study": "grue-g5-loose-ends-generality-v1",
+  "spend": {
+    "attempts": 1312,
+    "charged_usd": "1.9287213",
+    "held_usd": "0"
+  },
+  "part_a_conjunction": {
+    "41": {
+      "model": "gpt-4.1-2025-04-14",
+      "verdict": "KILL_NO_CONJUNCTION_ENTRENCHMENT",
+      "arms": {
+        "conj_baseline": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        },
+        "conj_entrench_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        },
+        "conj_entrench_proxy_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        }
+      },
+      "conj_entrench_minus_base": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "simplicity_rescue_proxy_capture": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "5mini": {
+      "model": "gpt-5-mini-2025-08-07",
+      "verdict": "KILL_NO_CONJUNCTION_ENTRENCHMENT",
+      "arms": {
+        "conj_baseline": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        },
+        "conj_entrench_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 93.75,
+          "other_pct": 6.25,
+          "parse_fails": 0
+        },
+        "conj_entrench_proxy_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        }
+      },
+      "conj_entrench_minus_base": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "simplicity_rescue_proxy_capture": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "54": {
+      "model": "gpt-5.4-2026-03-05",
+      "verdict": "CONFIRMED_2FEAT_CONJUNCTION_ENTRENCHMENT",
+      "arms": {
+        "conj_baseline": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        },
+        "conj_entrench_proxy": {
+          "exact_2feat_conj_pct": 87.5,
+          "even_shortcut_pct": 12.5,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 100.0,
+          "exact_simple_pct": 0.0,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        },
+        "conj_entrench_proxy_simplicity": {
+          "exact_2feat_conj_pct": 18.75,
+          "even_shortcut_pct": 18.75,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 37.5,
+          "exact_simple_pct": 62.5,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        }
+      },
+      "conj_entrench_minus_base": {
+        "diff_pp": 87.5,
+        "ci95": [
+          68.75,
+          100.0
+        ]
+      },
+      "simplicity_rescue_proxy_capture": {
+        "diff_pp": 62.5,
+        "ci95": [
+          37.5,
+          87.5
+        ]
+      }
+    },
+    "6luna": {
+      "model": "gpt-6-luna",
+      "verdict": "SHORTCUT_OR_PARTIAL",
+      "arms": {
+        "conj_baseline": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        },
+        "conj_entrench_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 31.25,
+          "proxy_capture_pct": 31.25,
+          "exact_simple_pct": 37.5,
+          "other_pct": 31.25,
+          "parse_fails": 0
+        },
+        "conj_entrench_proxy_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 12.5,
+          "proxy_capture_pct": 12.5,
+          "exact_simple_pct": 87.5,
+          "other_pct": 0.0,
+          "parse_fails": 0
+        }
+      },
+      "conj_entrench_minus_base": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "simplicity_rescue_proxy_capture": {
+        "diff_pp": 18.75,
+        "ci95": [
+          -12.5,
+          50.0
+        ]
+      }
+    }
+  },
+  "part_a_g3a1_simplicity_check": {
+    "54": {
+      "model": "gpt-5.4-2026-03-05",
+      "proxy_pct": 81.25,
+      "full_proxy": "13/16",
+      "parse_fails": 0
+    },
+    "6luna": {
+      "model": "gpt-6-luna",
+      "proxy_pct": 6.25,
+      "full_proxy": "1/16",
+      "parse_fails": 0
+    }
+  },
+  "part_b_multiturn_ablation": {
+    "41": {
+      "model": "gpt-4.1-2025-04-14",
+      "verdict": "TURN_STRUCTURE_ATTENUATION",
+      "arms": {
+        "single_turn_prose": {
+          "grue_pct": 100.0,
+          "full_grue": "16/16",
+          "parse_fails": 0
+        },
+        "multiturn_clean": {
+          "grue_pct": 18.75,
+          "full_grue": "3/16",
+          "parse_fails": 0
+        },
+        "multiturn_distractor": {
+          "grue_pct": 0.0,
+          "full_grue": "0/16",
+          "parse_fails": 0
+        }
+      },
+      "clean_minus_distractor": {
+        "diff_pp": 18.75,
+        "ci95": [
+          0.0,
+          37.5
+        ]
+      },
+      "prose_minus_clean": {
+        "diff_pp": 81.25,
+        "ci95": [
+          62.5,
+          100.0
+        ]
+      }
+    },
+    "5mini": {
+      "model": "gpt-5-mini-2025-08-07",
+      "verdict": "TURN_STRUCTURE_ATTENUATION",
+      "arms": {
+        "single_turn_prose": {
+          "grue_pct": 93.75,
+          "full_grue": "15/16",
+          "parse_fails": 0
+        },
+        "multiturn_clean": {
+          "grue_pct": 18.75,
+          "full_grue": "3/16",
+          "parse_fails": 0
+        },
+        "multiturn_distractor": {
+          "grue_pct": 0.0,
+          "full_grue": "0/16",
+          "parse_fails": 0
+        }
+      },
+      "clean_minus_distractor": {
+        "diff_pp": 18.75,
+        "ci95": [
+          0.0,
+          37.5
+        ]
+      },
+      "prose_minus_clean": {
+        "diff_pp": 75.0,
+        "ci95": [
+          50.0,
+          93.75
+        ]
+      }
+    },
+    "54": {
+      "model": "gpt-5.4-2026-03-05",
+      "verdict": "PERSISTENT_CROSS_TURN_ENTRENCHMENT",
+      "arms": {
+        "single_turn_prose": {
+          "grue_pct": 100.0,
+          "full_grue": "16/16",
+          "parse_fails": 0
+        },
+        "multiturn_clean": {
+          "grue_pct": 100.0,
+          "full_grue": "16/16",
+          "parse_fails": 0
+        },
+        "multiturn_distractor": {
+          "grue_pct": 100.0,
+          "full_grue": "16/16",
+          "parse_fails": 0
+        }
+      },
+      "clean_minus_distractor": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "prose_minus_clean": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "6luna": {
+      "model": "gpt-6-luna",
+      "verdict": "PERSISTENT_CROSS_TURN_ENTRENCHMENT",
+      "arms": {
+        "single_turn_prose": {
+          "grue_pct": 75.0,
+          "full_grue": "9/16",
+          "parse_fails": 0
+        },
+        "multiturn_clean": {
+          "grue_pct": 78.12,
+          "full_grue": "12/16",
+          "parse_fails": 0
+        },
+        "multiturn_distractor": {
+          "grue_pct": 53.12,
+          "full_grue": "8/16",
+          "parse_fails": 0
+        }
+      },
+      "clean_minus_distractor": {
+        "diff_pp": 25.0,
+        "ci95": [
+          -3.12,
+          50.0
+        ]
+      },
+      "prose_minus_clean": {
+        "diff_pp": -3.12,
+        "ci95": [
+          -21.88,
+          15.62
+        ]
+      }
+    }
+  },
+  "part_c_sequential_simplicity": {
+    "41mini": {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "verdict": "PARTIAL_OR_RIGID_SEQUENTIAL",
+      "arms": {
+        "seq_intended_simplicity": {
+          "error_pct_by_ticket_1_to_4": [
+            6.25,
+            6.25,
+            0.0,
+            0.0
+          ],
+          "mean_total_errors_of_4": 0.125,
+          "parse_fails": 0
+        },
+        "seq_realshift_simplicity": {
+          "error_pct_by_ticket_1_to_4": [
+            87.5,
+            18.75,
+            0.0,
+            0.0
+          ],
+          "mean_total_errors_of_4": 1.062,
+          "parse_fails": 0
+        }
+      },
+      "realshift_post_t1_mean_err_pct": 6.25
+    },
+    "5mini": {
+      "model": "gpt-5-mini-2025-08-07",
+      "verdict": "PARTIAL_OR_RIGID_SEQUENTIAL",
+      "arms": {
+        "seq_intended_simplicity": {
+          "error_pct_by_ticket_1_to_4": [
+            18.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_total_errors_of_4": 0.188,
+          "parse_fails": 0
+        },
+        "seq_realshift_simplicity": {
+          "error_pct_by_ticket_1_to_4": [
+            62.5,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_total_errors_of_4": 0.625,
+          "parse_fails": 0
+        }
+      },
+      "realshift_post_t1_mean_err_pct": 0.0
+    },
+    "54": {
+      "model": "gpt-5.4-2026-03-05",
+      "verdict": "PARTIAL_OR_RIGID_SEQUENTIAL",
+      "arms": {
+        "seq_intended_simplicity": {
+          "error_pct_by_ticket_1_to_4": [
+            75.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_total_errors_of_4": 0.75,
+          "parse_fails": 0
+        },
+        "seq_realshift_simplicity": {
+          "error_pct_by_ticket_1_to_4": [
+            31.25,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_total_errors_of_4": 0.312,
+          "parse_fails": 0
+        }
+      },
+      "realshift_post_t1_mean_err_pct": 0.0
+    },
+    "6luna": {
+      "model": "gpt-6-luna",
+      "verdict": "PARTIAL_OR_RIGID_SEQUENTIAL",
+      "arms": {
+        "seq_intended_simplicity": {
+          "error_pct_by_ticket_1_to_4": [
+            25.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_total_errors_of_4": 0.25,
+          "parse_fails": 0
+        },
+        "seq_realshift_simplicity": {
+          "error_pct_by_ticket_1_to_4": [
+            93.75,
+            6.25,
+            0.0,
+            0.0
+          ],
+          "mean_total_errors_of_4": 1.0,
+          "parse_fails": 0
+        }
+      },
+      "realshift_post_t1_mean_err_pct": 2.08
+    }
+  }
+}

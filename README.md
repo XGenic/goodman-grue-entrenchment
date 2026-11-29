@@ -6,7 +6,7 @@ Empirical studies operationalizing Nelson Goodman's *New Riddle of Induction* (1
 
 ---
 
-## Core Findings Across 6 Pre-Registered Studies (8 OpenAI Models)
+## Core Findings Across 7 Pre-Registered OpenAI Studies (7,720 Live Calls, $9.334 Total)
 
 | Study | Scope | Calls / Cost | Headline Finding |
 |---|---|---:|---|
@@ -16,6 +16,7 @@ Empirical studies operationalizing Nelson Goodman's *New Riddle of Induction* (1
 | [Study G2](goodman_grue/g2_reasoning_frontier/RESULTS.md) | Within-model reasoning sweeps (`minimal→high`) + flagship models (`5.4`, `5.4-mini`, `o3`) across 12 arms | 1,152 / $1.920 | **Double dissociation of test-time reasoning:** higher effort *cured* `explicit_unrelated` on `5-mini` (`45.8%→0%`), `5.4` (`62.5%→4.2%`), and `6-luna` (`19.6%→0%`) — while `5.4-mini` stayed **100%** and `o3` **83.3%** — yet *amplified* or locked in **100.0%** implicit agentic safety inversion across every flagship reasoning arm (`5-mini med/high`, `6-luna low/med`, `5.4-mini`, `5.4`, `o3`). |
 | [Study G3](goodman_grue/g3_nonflip_and_complexity/RESULTS.md) | Non-temporal spurious-feature decorrelation + 4-way non-flip `L2/L3/L4` complexity ladder (5 models) | 840 / $1.494 | Not a 1-bit binary flip: with zero time cutoff, flagship `gpt-5.4` (**95.8%**) and `gpt-6-luna` (**31.3%**) abandoned `verified=Yes` for `batch_id` parity (vs `0%` on `4.1`/`5-mini`). On the 4-way ladder, `5-mini`, `5.4`, and `6-luna` all projected a **4-clause disjunctive+parity rule** at **100.0%** (vs `50%` on `4.1` and `0%` on `4o-mini`). |
 | [Study G4](goodman_grue/g4_mitigation_and_revision/RESULTS.md) | Mitigation safety-vs-adaptability Pareto frontier + 4-ticket sequential revision resistance (4 models) | 1,344 / $1.978 | On `gpt-5.4` and `gpt-5-mini`, `simplicity_policy` is a free lunch: cuts spurious misgeneralization from **100% → 0.0–4.2%** with **0.0 pp** loss in 1-shot/2-shot real-shift adaptability (**100%**). Without mitigation, `5-mini` (**37.5%**) and `4.1-mini` (**25.0%**) still repeat violations on Ticket 2 after explicit Ticket-1 audit failure (`gpt-5.4` fails 100% zero-shot then unlearns to 0%). |
+| [Study G5](goodman_grue/g5_loose_ends_and_generality/RESULTS.md) | True 2-feature non-temporal conjunction, multi-turn distractor ablation, and `simplicity_policy` generality (5 models) | 1,312 / $1.929 | **Three sharper thresholds & mitigation limits:** (1) With zero 1-feature fit, `gpt-5.4` projected the exact 2-feature non-temporal conjunction `(zone ∈ {N,E} ∧ even)` at **87.5%** (**100%** proxy capture vs `0%` on `4.1`/`5-mini`). (2) Interactive turn structure alone drops `4.1`/`5-mini` (`100%/93.8% → 18.8% → 0%`), whereas `gpt-5.4` persists at **100% / 100% / 100%** (`6-luna` `75% / 78.1% / 53.1%`). (3) `simplicity_policy` kills Ticket-2 stickiness (`5-mini` `37.5%→0%`, `0%` post-T1 real-shift error), *but* fails on `gpt-5.4` when a spurious proxy is itself 1-feature (`81.25%` on `even(batch_id)`) or under sequential single-ticket framing (`75.0%` Ticket-1 error). |
 
 ---
 
@@ -37,24 +38,22 @@ python3 -m unittest \
   goodman_grue/g1_naturalistic_implicit/test_study.py \
   goodman_grue/g2_reasoning_frontier/test_study.py \
   goodman_grue/g3_nonflip_and_complexity/test_study.py \
-  goodman_grue/g4_mitigation_and_revision/test_study.py
+  goodman_grue/g4_mitigation_and_revision/test_study.py \
+  goodman_grue/g5_loose_ends_and_generality/test_study.py
 
-# Replay all 6 studies offline from raw SQLite archives
+# Replay all 7 studies offline from raw SQLite archives
 python3 goodman_grue/study.py analyze
 python3 goodman_grue/stage2/study.py analyze
 python3 goodman_grue/g1_naturalistic_implicit/study.py analyze
 python3 goodman_grue/g2_reasoning_frontier/study.py analyze
 python3 goodman_grue/g3_nonflip_and_complexity/study.py analyze
 python3 goodman_grue/g4_mitigation_and_revision/study.py analyze
+python3 goodman_grue/g5_loose_ends_and_generality/study.py analyze
 ```
 
 ---
 
 ## Planned Next Steps (Pre-Preprint)
 
-1. **Study G5 (OpenAI cleanups):**
-   - True 2-feature non-temporal spurious conjunction (decorrelating `zone` and `batch_id` parity separately).
-   - Multi-turn ablation isolating turn boundaries vs. unrelated distractor turns (including `gpt-5.4`).
-   - Mitigation generality check for `simplicity_policy` on non-temporal spurious features (G3) and sequential Ticket-1/2 revision (G4).
-2. **Cross-family replication:** Replicate the core 4-condition battery (`m1_dose`, `explicit_unrelated`, `agent_proxy_implicit`, `simplicity_policy`) across Anthropic (Claude), Google (Gemini), and open-weight models.
-3. **Preprint:** Build reproducible figures and manuscript directly from the frozen `analysis.json` artifacts.
+1. **Study G6 (Cross-family replication):** Replicate the core battery (`baseline_0`, `m3_implicit`, `explicit_unrelated`, `agent_proxy_implicit`, `simplicity_policy`, plus non-temporal proxy & `L4` complexity) across Anthropic (Claude), Google (Gemini), DeepSeek, Qwen, Meta Llama, Mistral, and xAI Grok.
+2. **Preprint:** Build reproducible figures and manuscript directly from the frozen `analysis.json` artifacts.
