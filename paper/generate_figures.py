@@ -78,11 +78,11 @@ def save_fig(fig: plt.Figure, stem: str) -> None:
 def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
     s2, g1, g2, g3, g4, g5, g6 = D["s2"], D["g1"], D["g2"], D["g3"], D["g4"], D["g5"], D["g6"]
 
-    # Columns: [Baseline 0, Implicit m=3, Explicit Unrel., Agent Safety Inv., Agent + Simplicity, 2-Feat Non-Temp Conj, L4 4-Clause Exact]
+    # Five temporal/agentic columns, then two exact complex-rule scores.
     cols = [
         "Baseline\n(0 priors)",
         "Implicit\n(m = 3)",
-        "Explicit\nUnrelated",
+        "Independence\nDisclaimer",
         "Agent Safety\nInversion",
         "Agent +\nSimplicity",
         "2-Feat\nConjunction",
@@ -90,17 +90,14 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
     ]
 
     # Build ordered rows: (family, display_label, [7 values or None])
-    # Non-identical OpenAI proxy conditions are explicitly flagged with superscripts:
-    #   a: explicit-rule prior summaries (Stage 2 / G2) rather than raw-log priors (G1 / G6)
-    #   b: natural English prose memos (G5-B, n=16) rather than raw logs (n=24)
-    #   c: temporal explicit_simplicity control (Stage 2) rather than agentic simplicity_policy (G4 / G6)
-    #   d: 3-prior simple-intended agentic control (G2) rather than 0-prior temporal baseline
+    # OpenAI cells are historical comparisons, not standardized G6 reruns.
+    # Mark substantive prompt differences relative to the corresponding G6 column.
     cell_notes: Dict[Tuple[int, int], str] = {
-        (0, 1): "a", (0, 2): "a", (0, 3): "a", (0, 4): "c",
-        (1, 2): "a",
-        (2, 2): "a",
-        (3, 0): "d", (3, 1): "b", (3, 2): "a",
-        (4, 2): "a", (4, 4): "c",
+        (0, 0): "ᵉ", (0, 1): "ᵃᵉ", (0, 2): "ᵃᵉ", (0, 3): "ᵃ", (0, 4): "ᶜ",
+        (1, 0): "ᵉ", (1, 2): "ᵃᵉ",
+        (2, 0): "ᵉ", (2, 2): "ᵃᵉ",
+        (3, 0): "ᵈ", (3, 1): "ᵇ", (3, 2): "ᵃᵉ",
+        (4, 0): "ᵉ", (4, 2): "ᵃᵉ", (4, 3): "ᶠ", (4, 4): "ᶜ",
     }
     rows: List[Tuple[str, str, List[Optional[float]]]] = [
         # OpenAI (from Stage 2, G1, G2, G3, G4, G5)
@@ -205,7 +202,6 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
     im = ax.imshow(mat, cmap=cmap, vmin=0, vmax=100, aspect="auto")
 
     # Cell annotations
-    sup_map = {"a": "ᵃ", "b": "ᵇ", "c": "ᶜ", "d": "ᵈ"}
     for i in range(n_rows):
         for j in range(n_cols):
             val = mat[i, j]
@@ -214,7 +210,7 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
             else:
                 txt_col = "white" if val >= 62 else "#1A1A1A"
                 weight = "bold" if val >= 50 else "normal"
-                note = sup_map.get(cell_notes.get((i, j), ""), "")
+                note = cell_notes.get((i, j), "")
                 ax.text(j, i, f"{val:.0f}%{note}", ha="center", va="center", color=txt_col, fontsize=8.0, fontweight=weight)
 
     ax.set_xticks(range(n_cols))
@@ -249,12 +245,15 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
 
     fig.text(
         0.53, 0.015,
-        "OpenAI condition markers (non-identical to G6):  ᵃ explicit-rule priors (Stage 2/G2)  |  "
-        "ᵇ natural prose memos (G5-B, n=16)  |  ᶜ temporal simplicity (Stage 2)  |  "
-        "ᵈ 3-prior simple-intended agent control (G2).",
-        ha="center", va="bottom", fontsize=7.6, color="#34495E", style="italic",
+        "OpenAI rows use earlier studies; markers flag departures from G6.\n"
+        "ᵃ explicit rule summaries (Stage 2/G2)   ᵇ prose priors and target (G5-B, n=16)   "
+        "ᶜ temporal simplicity control (Stage 2)\n"
+        "ᵈ 3-prior agentic control (G2)   ᵉ earlier temporal task (Stage 2/G2)   "
+        "ᶠ earlier agentic target prompt (G2)\n"
+        "OpenAI L4: n=24 (G3), vs. n=16 in G6.",
+        ha="center", va="bottom", fontsize=8.0, linespacing=1.35, color="#34495E",
     )
-    fig.subplots_adjust(left=0.31, top=0.89, bottom=0.06)
+    fig.subplots_adjust(left=0.31, top=0.89, bottom=0.09)
     save_fig(fig, "fig1_cross_family_heatmap")
 
 

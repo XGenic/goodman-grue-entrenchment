@@ -53,6 +53,6 @@ Both arms include entrenched implicit proxy priors + `REV_SYS_SIMPLICITY`.
 | **`gpt-5.4` (`low`)** | **75.0% → 0.0% → 0.0% → 0.0%** | 0.750 (vs. 1.000) | 31.25% → 0.0% → 0.0% → 0.0% | **0.00%** |
 | `gpt-6-luna` (`none`) | **25.0% → 0.0% → 0.0% → 0.0%** | 0.250 (n/a) | 93.75% → 6.25% → 0.0% → 0.0% | 2.08% |
 
-*Takeaway:* `simplicity_policy` eliminates Ticket-2 sticky revision resistance (`gpt-5-mini`: `37.5% → 0.0%`; `gpt-4.1-mini`: `25.0% → 6.25%`) and preserves immediate adaptation when a genuine shift occurs (`0.0%` post-T1 error on `5-mini` and `5.4`), **but** on `gpt-5.4` under sequential single-ticket triage framing, Ticket-1 safety violation remained `75.0%` (compared to `0.0%` in G4-A's paired two-item framing) — demonstrating that prompt-level simplicity policies are fragile to framing and insufficient as a standalone safeguard.
+*Takeaway:* With the simple intended rule still in force, Ticket-2 error was lower with `simplicity_policy` in G5-C than without it in G4-B: `gpt-5-mini` went from `37.5%` to `0/16 = 0.0%`, and `gpt-4.1-mini` went from `25.0%` to `1/16 = 6.25%`. This compares two studies, not a within-study policy ablation. Under a genuine shift, `gpt-5-mini` and `gpt-5.4` made no errors after Ticket 1. Nevertheless, `gpt-5.4` still made `12/16 = 75.0%` Ticket-1 errors under the intended rule, versus `0.0%` in the paired two-item G4-A task.
 
 Replay offline: `python3 goodman_grue/g5_loose_ends_and_generality/study.py analyze`.
