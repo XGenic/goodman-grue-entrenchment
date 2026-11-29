@@ -114,6 +114,7 @@ Running any study with `--live` requires the relevant key (`OPENAI_API_KEY`, `AN
 | `kill_test_spend.sqlite3` | Atomic spend ledger reconciled across all 12,352 live calls (`spend` + `provider_spend`) |
 | `goodman_grue/` | Stage 1 + subdirectories `stage2/`, `g1_naturalistic_implicit/`, `g2_reasoning_frontier/`, `g3_nonflip_and_complexity/`, `g4_mitigation_and_revision/`, `g5_loose_ends_and_generality/`, `g6_cross_family_replication/`, `g7_targeted_defenses/` — each with `PROTOCOL.md`, `study.py`, `test_study.py`, `analysis.json`, `RESULTS.md`, and `raw/responses.sqlite3` |
 | `paper/PAPER.pdf` · `paper/PAPER.typ` · `paper/PAPER.md` · `paper/main.tex` · `paper/sync_md_tex.py` | Compiled preprint PDF, Typst source (single source of truth), and Markdown and arXiv LaTeX versions generated from it |
+| `paper/compute_cell_cis.py` · `paper/cell_cis.json` | Per-cell 95% CIs recomputed from the raw archives (replay reproduces every `analysis.json` byte for byte) |
 | `paper/generate_figures.py` · `paper/build_pdf.py` · `paper/figures/` | Zero-hardcoding figure pipeline and all 7 figures (vector `.pdf` + 300-DPI `.png`, numbered as in the paper) |
 
 ---

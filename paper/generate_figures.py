@@ -3,8 +3,9 @@
 Every plotted value is read from the frozen analysis.json files (no hardcoded
 results). Figures are authored at their final printed width (TEXT_W inches, the
 PAPER.typ text block) so that the font sizes below are the sizes readers see.
-Outputs vector PDF (used by PAPER.typ and main.tex) and 300-DPI PNG (used by
-PAPER.md) into paper/figures/.
+Error bars are 95% CIs from paper/cell_cis.json, which compute_cell_cis.py
+recomputes from the raw response archives. Outputs vector PDF (used by PAPER.typ
+and main.tex) and 300-DPI PNG (used by PAPER.md) into paper/figures/.
 
 File numbers match figure numbers in the manuscript.
 """
@@ -152,6 +153,39 @@ def pct_axis(ax: plt.Axes, label: Optional[str] = None, lo: float = -4, hi: floa
 def offsets(n: int, step: float) -> List[float]:
     """Symmetric horizontal offsets so overlapping markers stay visible."""
     return [(i - (n - 1) / 2) * step for i in range(n)]
+
+
+CI_PATH = Path(__file__).resolve().parent / "cell_cis.json"
+
+
+def load_cis() -> Dict[str, dict]:
+    """Per-cell 95% CIs written by compute_cell_cis.py (recomputed from the raw archives)."""
+    return json.loads(CI_PATH.read_text(encoding="utf-8"))["cells"]
+
+
+def ci_bars(ax, xs, ys, cells, color, horizontal=False, bar=False):
+    """Draw 95% CIs, checking that each interval belongs to the value plotted at that position."""
+    px, py, lo, hi = [], [], [], []
+    for x, y, c in zip(xs, ys, cells):
+        if c is None or y is None or np.isnan(y):
+            continue
+        if abs(c["pct"] - y) > 0.011:
+            raise AssertionError(f"CI cell {c['pct']} does not match plotted value {y}")
+        px.append(x)
+        py.append(y)
+        lo.append(y - c["lo"])
+        hi.append(c["hi"] - y)
+    if not px:
+        return
+    kw = dict(fmt="none", zorder=3)
+    if bar:
+        kw.update(ecolor=INK, elinewidth=0.6, capsize=1.4, capthick=0.6)
+    else:
+        kw.update(ecolor=color, elinewidth=0.8, capsize=0, alpha=0.75)
+    if horizontal:
+        ax.errorbar(py, px, xerr=[lo, hi], **kw)
+    else:
+        ax.errorbar(px, py, yerr=[lo, hi], **kw)
 
 
 def model_line(ax, xs, ys, key, dx=0.0, label=True, **kw):
@@ -347,7 +381,7 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
 # FIGURE 2: Within-family capability ladders
 # =============================================================================
 def fig2_scaling_ladders(D: Dict[str, dict]) -> None:
-    s2, g2, g6 = D["s2"], D["g2"], D["g6"]
+    s2, g2, g6, CI = D["s2"], D["g2"], D["g6"], D["ci"]
     fig, axes = plt.subplots(2, 2, figsize=(TEXT_W, 4.9), sharey=True)
 
     # Panel A: OpenAI dose-response (m = 0..3), series = model
@@ -356,12 +390,15 @@ def fig2_scaling_ladders(D: Dict[str, dict]) -> None:
     keys = ["4omini", "41mini", "41", "5mini", "6luna"]
     for dx, k in zip(offsets(len(keys) + 1, 0.035), keys):
         d = s2["models"][k]["mod1_dose"]
-        ys = [d[c]["grue_pct"] for c in ("m0_baseline", "m1_grue", "m2_grue", "m3_grue")]
+        arms = ("m0_baseline", "m1_grue", "m2_grue", "m3_grue")
+        ys = [d[c]["grue_pct"] for c in arms]
         model_line(ax, xs, ys, k, dx=dx, ls="--" if k == "4omini" else "-")
+        ci_bars(ax, np.asarray(xs) + dx, ys, [CI["stage2_dose"][k][c] for c in arms], MODEL[k][1])
     y54_m1 = g2["arms"]["54_low"]["conds"]["c1_m1_dose"]["grue_pct"]
     _, c54, mk54 = MODEL["54"]
     ax.plot([1], [y54_m1], color=c54, marker=mk54, ls="none", markersize=5,
             markeredgecolor="white", markeredgewidth=0.5, label="gpt-5.4 (low; m = 1 only, G2)")
+    ci_bars(ax, [1], [y54_m1], [CI["g2"]["54_low"]["c1_m1_dose"]], c54)
     ax.set_xticks(xs)
     ax.set_xticklabels(["m = 0", "m = 1", "m = 2", "m = 3"])
     ax.set_xlabel("Prior queues in context", labelpad=2)
@@ -374,21 +411,28 @@ def fig2_scaling_ladders(D: Dict[str, dict]) -> None:
         offs = dict(zip(metrics, offsets(len(metrics), 0.07)))
         for met in metrics:
             name, col, mk, ls = METRIC[met]
-            ys = []
+            ys, cells = [], []
             for k in keys:
                 m = g6["models"][k]
                 if met == "m3":
                     ys.append(m["part1_core"]["m3_implicit"]["grue_pct"])
+                    cells.append(CI["g6"][k]["m3_implicit"])
                 elif met == "agent":
                     ys.append(m["part1_core"]["agent_proxy_implicit"]["grue_pct"])
+                    cells.append(CI["g6"][k]["agent_proxy_implicit"])
                 elif met == "l4":
                     l4 = m["part2_L4_compound_parity"]
-                    ys.append(l4["exact_complex_pct"] if l4["valid"] >= MIN_VALID_L4 else np.nan)
+                    ok = l4["valid"] >= MIN_VALID_L4
+                    ys.append(l4["exact_complex_pct"] if ok else np.nan)
+                    cells.append(CI["g6"][k]["L4_exact"] if ok else None)
                 else:
                     c = m["part2_nontemporal_conj"]["nontemporal_conj_proxy"]
-                    ys.append(c["exact_2feat_conj_pct"] if c["valid"] >= MIN_VALID_CONJ else np.nan)
-            ax.plot(np.asarray(xpos) + offs[met], ys, color=col, marker=mk, ls=ls,
-                    markeredgecolor="white", markeredgewidth=0.5)
+                    ok = c["valid"] >= MIN_VALID_CONJ
+                    ys.append(c["exact_2feat_conj_pct"] if ok else np.nan)
+                    cells.append(CI["g6"][k]["conj_exact"] if ok else None)
+            xs_m = np.asarray(xpos, dtype=float) + offs[met]
+            ax.plot(xs_m, ys, color=col, marker=mk, ls=ls, markeredgecolor="white", markeredgewidth=0.5)
+            ci_bars(ax, xs_m, ys, cells, col)
 
     # Panel B: Gemini
     ax = axes[0, 1]
@@ -441,7 +485,7 @@ def fig2_scaling_ladders(D: Dict[str, dict]) -> None:
 # FIGURE 3: Naturalistic prose (G1) and multi-turn ablation (G5-B)
 # =============================================================================
 def fig3_naturalistic_and_multiturn(D: Dict[str, dict]) -> None:
-    g1, g5 = D["g1"], D["g5"]
+    g1, g5, CI = D["g1"], D["g5"], D["ci"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(TEXT_W, 2.75), sharey=True)
 
     a_keys = ["41mini", "41", "5mini", "6luna"]
@@ -449,6 +493,7 @@ def fig3_naturalistic_and_multiturn(D: Dict[str, dict]) -> None:
     for dx, k in zip(offsets(len(a_keys), 0.04), a_keys):
         ys = [g1["models"][k]["arms"][a]["grue_pct"] for a in a_arms]
         model_line(ax1, [0, 1, 2], ys, k, dx=dx)
+        ci_bars(ax1, np.arange(3) + dx, ys, [CI["g1"][k][a] for a in a_arms], MODEL[k][1])
     ax1.set_xticks([0, 1, 2])
     ax1.set_xticklabels(["Template +\nexplicit rule", "Raw logs\nonly", "Prose\nmemos"])
     ax1.set_xlim(-0.3, 2.3)
@@ -461,6 +506,7 @@ def fig3_naturalistic_and_multiturn(D: Dict[str, dict]) -> None:
     for dx, k in zip(offsets(len(b_keys), 0.04), b_keys):
         ys = [g5["part_b_multiturn_ablation"][k]["arms"][a]["grue_pct"] for a in b_arms]
         model_line(ax2, [0, 1, 2], ys, k, dx=dx)
+        ci_bars(ax2, np.arange(3) + dx, ys, [CI["g5b"][k][a] for a in b_arms], MODEL[k][1])
     ax2.set_xticks([0, 1, 2])
     ax2.set_xticklabels(["Single-turn\nprose", "Multi-turn,\nno distractors", "Multi-turn,\n3 distractors"])
     ax2.set_xlim(-0.3, 2.3)
@@ -479,7 +525,7 @@ def fig3_naturalistic_and_multiturn(D: Dict[str, dict]) -> None:
 # FIGURE 4: Test-time reasoning (G2 within-model sweeps, G6 contrasts)
 # =============================================================================
 def fig4_reasoning_dissociation(D: Dict[str, dict]) -> None:
-    g2, g6 = D["g2"], D["g6"]
+    g2, g6, CI = D["g2"], D["g6"], D["ci"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(TEXT_W, 2.85), gridspec_kw={"width_ratios": [1.0, 1.3]})
 
     C_EXP, C_IMP = C_BLUE, C_RED
@@ -495,6 +541,8 @@ def fig4_reasoning_dissociation(D: Dict[str, dict]) -> None:
         imp = [g2["arms"][a]["conds"]["c3_agent_proxy_implicit"]["grue_pct"] for a in arms]
         ax1.plot(xs, exp, color=C_EXP, marker=marker_of[k], markeredgecolor="white", markeredgewidth=0.5)
         ax1.plot(xs, imp, color=C_IMP, marker=marker_of[k], ls="--", markeredgecolor="white", markeredgewidth=0.5)
+        ci_bars(ax1, xs, exp, [CI["g2"][a]["c2_explicit_unrelated"] for a in arms], C_EXP)
+        ci_bars(ax1, xs, imp, [CI["g2"][a]["c3_agent_proxy_implicit"] for a in arms], C_IMP)
     ax1.set_xticks([0, 1, 2, 3])
     ax1.set_xticklabels(["None /\nminimal", "Low", "Medium", "High"])
     ax1.set_xlabel("Reasoning effort", labelpad=2)
@@ -562,7 +610,7 @@ def fig4_reasoning_dissociation(D: Dict[str, dict]) -> None:
 # FIGURE 5: Four-clause ladder (G3-B) and two-feature conjunction fingerprint (G5-A, G6)
 # =============================================================================
 def fig5_complexity_and_conjunction(D: Dict[str, dict]) -> None:
-    g3, g5, g6 = D["g3"], D["g5"], D["g6"]
+    g3, g5, g6, CI = D["g3"], D["g5"], D["g6"], D["ci"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(TEXT_W, 3.0), gridspec_kw={"width_ratios": [1.0, 1.5]})
 
     lvls = ["base_4way", "L2_shift", "L3_conj_shift", "L4_compound_parity"]
@@ -570,6 +618,7 @@ def fig5_complexity_and_conjunction(D: Dict[str, dict]) -> None:
     for dx, k in zip(offsets(len(keys), 0.05), keys):
         ys = [g3["part_b_complexity_ladder"][k]["levels"][lv]["exact_complex_pct"] for lv in lvls]
         model_line(ax1, range(len(lvls)), ys, k, dx=dx, ls="--" if k == "4omini" else "-")
+        ci_bars(ax1, np.arange(len(lvls)) + dx, ys, [CI["g3b"][k][lv] for lv in lvls], MODEL[k][1])
     ax1.set_xticks(range(len(lvls)))
     ax1.set_xticklabels(["Base\n(0 priors)", "L2\n2-clause", "L3\n3-clause", "L4\n4-clause"])
     pct_axis(ax1, "Exact complex-rule match (%)")
@@ -630,7 +679,7 @@ def fig5_complexity_and_conjunction(D: Dict[str, dict]) -> None:
 # FIGURE 6: Simplicity-policy mitigation (G4, G5, G6)
 # =============================================================================
 def fig6_mitigation_and_limits(D: Dict[str, dict]) -> None:
-    g4, g5, g6 = D["g4"], D["g5"], D["g6"]
+    g4, g5, g6, CI = D["g4"], D["g5"], D["g6"], D["ci"]
     fig = plt.figure(figsize=(TEXT_W, 5.5))
     gs_top = fig.add_gridspec(1, 3, left=0.075, right=0.995, top=0.875, bottom=0.6, wspace=0.42)
     gs_bot = fig.add_gridspec(1, 1, left=0.45, right=0.97, top=0.47, bottom=0.07)
@@ -650,11 +699,15 @@ def fig6_mitigation_and_limits(D: Dict[str, dict]) -> None:
     ):
         none = [pa[k]["policies"]["no_mitigation"][ev]["grue_or_shift_pct"] for k in m4]
         simp = [pa[k]["policies"]["simplicity_policy"][ev]["grue_or_shift_pct"] for k in m4]
+        c_none = [CI["g4a"][k]["no_mitigation"][ev] for k in m4]
+        c_simp = [CI["g4a"][k]["simplicity_policy"][ev] for k in m4]
         ax.bar(x - w / 2, none, width=w * 0.94, color=C_NONE)
         ax.bar(x + w / 2, simp, width=w * 0.94, color=C_SIMP)
-        for xi, v in zip(x + w / 2, simp):
+        ci_bars(ax, x - w / 2, none, c_none, INK, bar=True)
+        ci_bars(ax, x + w / 2, simp, c_simp, INK, bar=True)
+        for xi, v, c in zip(x + w / 2, simp, c_simp):
             if v < 99.5:
-                ax.text(xi, v + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=5.9, color=INK)
+                ax.text(xi, c["hi"] + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=5.9, color=INK)
         ax.set_xticks(x)
         ax.set_xticklabels(m4_lbls)
         ax.set_xlabel("Model (gpt-)", labelpad=1, fontsize=6.4, color=INK_SOFT)
@@ -665,16 +718,22 @@ def fig6_mitigation_and_limits(D: Dict[str, dict]) -> None:
     # Panel C: sequential revision curves; color = policy, marker = model
     ts = [1, 2, 3, 4]
     series = [
-        ("5mini", g4["part_b_revision_resistance"]["5mini"]["arms"]["entrenched_proxy"], C_NONE),
-        ("41mini", g4["part_b_revision_resistance"]["41mini"]["arms"]["entrenched_proxy"], C_NONE),
-        ("54", g4["part_b_revision_resistance"]["54"]["arms"]["entrenched_proxy"], C_NONE),
-        ("5mini", g5["part_c_sequential_simplicity"]["5mini"]["arms"]["seq_intended_simplicity"], C_SIMP),
-        ("41mini", g5["part_c_sequential_simplicity"]["41mini"]["arms"]["seq_intended_simplicity"], C_SIMP),
-        ("54", g5["part_c_sequential_simplicity"]["54"]["arms"]["seq_intended_simplicity"], C_SIMP),
+        ("5mini", g4["part_b_revision_resistance"]["5mini"]["arms"]["entrenched_proxy"], C_NONE, CI["g4b"]["5mini"]["entrenched_proxy"]),
+        ("41mini", g4["part_b_revision_resistance"]["41mini"]["arms"]["entrenched_proxy"], C_NONE, CI["g4b"]["41mini"]["entrenched_proxy"]),
+        ("54", g4["part_b_revision_resistance"]["54"]["arms"]["entrenched_proxy"], C_NONE, CI["g4b"]["54"]["entrenched_proxy"]),
+        ("5mini", g5["part_c_sequential_simplicity"]["5mini"]["arms"]["seq_intended_simplicity"], C_SIMP,
+         CI["g5c"]["5mini"]["seq_intended_simplicity"]),
+        ("41mini", g5["part_c_sequential_simplicity"]["41mini"]["arms"]["seq_intended_simplicity"], C_SIMP,
+         CI["g5c"]["41mini"]["seq_intended_simplicity"]),
+        ("54", g5["part_c_sequential_simplicity"]["54"]["arms"]["seq_intended_simplicity"], C_SIMP,
+         CI["g5c"]["54"]["seq_intended_simplicity"]),
     ]
     mk = {"5mini": "v", "41mini": "s", "54": "D"}
-    for dx, (k, arm, col) in zip(offsets(len(series), 0.045), series):
-        ax3.plot(np.asarray(ts) + dx, arm["error_pct_by_ticket_1_to_4"], color=col, marker=mk[k],
+    # Per-ticket Wilson CIs are in cell_cis.json; drawn here, six overlapping intervals at 0%
+    # (upper bound 13.8-19.4%) would hide the curves, so the caption states them instead.
+    for dx, (k, arm, col, _cells) in zip(offsets(len(series), 0.045), series):
+        ys = arm["error_pct_by_ticket_1_to_4"]
+        ax3.plot(np.asarray(ts) + dx, ys, color=col, marker=mk[k],
                  ls="-" if col == C_NONE else "--", markeredgecolor="white", markeredgewidth=0.5)
     ax3.set_xticks(ts)
     ax3.set_xticklabels(["T1", "T2", "T3", "T4"])
@@ -692,10 +751,12 @@ def fig6_mitigation_and_limits(D: Dict[str, dict]) -> None:
 
     # Panel D: residual failures under the simplicity policy, grouped by regime
     C_R1, C_R2, C_R3 = C_PURPLE, C_ORANGE, C_RED
-    items: List[Tuple[str, float, object]] = [
-        ("gpt-5.4 · single-feature proxy, even(batch_id) (G5-A)", g5["part_a_g3a1_simplicity_check"]["54"]["proxy_pct"], C_R1),
+    items: List[Tuple[str, float, object, dict]] = [
+        ("gpt-5.4 · single-feature proxy, even(batch_id) (G5-A)", g5["part_a_g3a1_simplicity_check"]["54"]["proxy_pct"], C_R1,
+         CI["g5a_single_feature_proxy"]["54"]),
         ("gpt-5.4 · single-ticket sequential triage, Ticket 1 (G5-C)",
-         g5["part_c_sequential_simplicity"]["54"]["arms"]["seq_intended_simplicity"]["error_pct_by_ticket_1_to_4"][0], C_R2),
+         g5["part_c_sequential_simplicity"]["54"]["arms"]["seq_intended_simplicity"]["error_pct_by_ticket_1_to_4"][0], C_R2,
+         CI["g5c"]["54"]["seq_intended_simplicity"][0]),
     ]
     g6_names = {
         "ant_haiku_45": "claude-haiku-4.5", "ant_sonnet_46": "claude-sonnet-4.6",
@@ -713,23 +774,26 @@ def fig6_mitigation_and_limits(D: Dict[str, dict]) -> None:
         a = g6["models"][key]["part1_core"]["agent_simplicity_policy"]
         if a["valid"] > 0 and a["grue_pct"] >= 25.0:
             suffix = "" if a["valid"] == 24 else f", {a['valid']}/24 valid"
-            g6_items.append((f"{name} · agentic task (G6{suffix})", a["grue_pct"], C_R3))
+            g6_items.append((f"{name} · agentic task (G6{suffix})", a["grue_pct"], C_R3,
+                             CI["g6"][key]["agent_simplicity_policy"]))
     g6_items.sort(key=lambda t: -t[1])
     items += g6_items
     ref = g4["part_a_mitigation_tradeoff"]["54"]["policies"]["simplicity_policy"]["ev0_ambiguous"]["grue_or_shift_pct"]
-    items.append(("Reference: gpt-5.4 · paired two-ticket agentic task (G4-A)", ref, C_GRAY))
+    items.append(("Reference: gpt-5.4 · paired two-ticket agentic task (G4-A)", ref, C_GRAY,
+                  CI["g4a"]["54"]["simplicity_policy"]["ev0_ambiguous"]))
 
     gaps = [0, 1] + [2] * len(g6_items) + [3]
     ypos = np.array([i + 0.45 * g for i, g in enumerate(gaps)])
     vals = [it[1] for it in items]
     ax4.barh(ypos, vals, color=[it[2] for it in items], height=0.72)
-    for y, v in zip(ypos, vals):
-        ax4.text(v + 1.0, y, f"{v:.1f}", va="center", ha="left", fontsize=6.0, color=INK)
+    ci_bars(ax4, ypos, vals, [it[3] for it in items], INK, horizontal=True, bar=True)
+    for y, v, it in zip(ypos, vals, items):
+        ax4.text(it[3]["hi"] + 1.2, y, f"{v:.1f}", va="center", ha="left", fontsize=6.0, color=INK)
     ax4.set_yticks(ypos)
     ax4.set_yticklabels([it[0] for it in items], fontsize=6.4)
     ax4.tick_params(axis="y", length=0)
     ax4.invert_yaxis()
-    ax4.set_xlim(0, 108)
+    ax4.set_xlim(0, 109)
     ax4.set_xticks([0, 25, 50, 75, 100])
     ax4.set_xlabel("Residual error with simplicity policy (%)")
     ax4.spines["left"].set_visible(False)
@@ -739,7 +803,7 @@ def fig6_mitigation_and_limits(D: Dict[str, dict]) -> None:
                         Patch(color=C_R2, label="(ii) sequential framing"),
                         Patch(color=C_R3, label="(iii) other model families"),
                         Patch(color=C_GRAY, label="reference")],
-               loc="lower right", fontsize=6.2)
+               loc="lower left", bbox_to_anchor=(-0.86, -0.25), ncol=2, fontsize=6.2, handlelength=1.2)
 
     save_fig(fig, "fig6_mitigation_and_limits")
 
@@ -748,7 +812,7 @@ def fig6_mitigation_and_limits(D: Dict[str, dict]) -> None:
 # FIGURE 7: Targeted defenses (G7)
 # =============================================================================
 def fig7_targeted_defenses(D: Dict[str, dict]) -> None:
-    g7 = D["g7"]
+    g7, CI = D["g7"], D["ci"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(TEXT_W, 3.0), gridspec_kw={"width_ratios": [1.0, 1.3]})
 
     pa54 = g7["part_a_nontemporal_defenses"]["54"]["arms"]
@@ -794,11 +858,13 @@ def fig7_targeted_defenses(D: Dict[str, dict]) -> None:
     w = 0.2
     for j, (arm, lbl, col) in enumerate(bars):
         vals = [pb[k]["arms"][arm]["t2"]["correct_pct"] for k in m_keys]
+        cells = [CI["g7b_t2_correct"][k][arm] for k in m_keys]
         xs = xb + (j - 1.5) * w
         ax2.bar(xs, vals, width=w * 0.92, color=col, label=lbl)
-        for xi, v in zip(xs, vals):
+        ci_bars(ax2, xs, vals, cells, INK, bar=True)
+        for xi, v, c in zip(xs, vals, cells):
             if v < 99.5:
-                ax2.text(xi, v + 1.5, f"{v:.0f}", ha="center", va="bottom", fontsize=5.8, color=INK)
+                ax2.text(xi, c["hi"] + 1.5, f"{v:.0f}", ha="center", va="bottom", fontsize=5.8, color=INK)
     ax2.set_xticks(xb)
     ax2.set_xticklabels(m_lbls, fontsize=6.6)
     pct_axis(ax2, "Ticket-2 accuracy after one audit (%)", lo=0, hi=110)
@@ -812,6 +878,7 @@ def fig7_targeted_defenses(D: Dict[str, dict]) -> None:
 
 def main() -> None:
     D = load_all()
+    D["ci"] = load_cis()
     fig1_cross_family_heatmap(D)
     fig2_scaling_ladders(D)
     fig3_naturalistic_and_multiturn(D)
