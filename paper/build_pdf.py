@@ -1,4 +1,4 @@
-"""Build paper/PAPER.pdf from paper/PAPER.typ using Typst."""
+"""Build paper/PAPER.pdf from paper/PAPER.typ using Typst (embedded fonts only, so output is machine-independent)."""
 
 from pathlib import Path
 import typst
