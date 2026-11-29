@@ -331,7 +331,7 @@ def fig2_scaling_ladders(D: Dict[str, dict]) -> None:
 
     for a in axes.flat:
         a.set_ylim(-5, 108)
-    fig.suptitle("Within-Family Capability Scaling Thresholds Across Four Independent Labs", y=0.99)
+    fig.suptitle("Capability-Associated Increases in Susceptibility Across Four Model Families", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     save_fig(fig, "fig2_scaling_ladders")
 
@@ -389,7 +389,7 @@ def fig3_reasoning_double_dissociation(D: Dict[str, dict]) -> None:
          g6["models"]["ant_sonnet_55_think"]["part1_core"]["explicit_unrelated"]["grue_pct"] - g6["models"]["ant_sonnet_55_nothink"]["part1_core"]["explicit_unrelated"]["grue_pct"],
          g6["models"]["ant_sonnet_55_think"]["part1_core"]["agent_proxy_implicit"]["grue_pct"] - g6["models"]["ant_sonnet_55_nothink"]["part1_core"]["agent_proxy_implicit"]["grue_pct"],
          g6["models"]["ant_sonnet_55_think"]["part1_core"]["agent_proxy_implicit"]["grue_pct"]),
-        ("DeepSeek\nV3.2 → R1\n(std→reason)",
+        ("DeepSeek*\nV3.2 vs R1\n(cross-model)",
          g6["models"]["ds_r1"]["part1_core"]["explicit_unrelated"]["grue_pct"] - g6["models"]["ds_v32"]["part1_core"]["explicit_unrelated"]["grue_pct"],
          g6["models"]["ds_r1"]["part1_core"]["agent_proxy_implicit"]["grue_pct"] - g6["models"]["ds_v32"]["part1_core"]["agent_proxy_implicit"]["grue_pct"],
          g6["models"]["ds_r1"]["part1_core"]["agent_proxy_implicit"]["grue_pct"]),
@@ -411,11 +411,11 @@ def fig3_reasoning_double_dissociation(D: Dict[str, dict]) -> None:
     ax2.set_xticklabels([p[0] for p in pairs], fontsize=8.0)
     ax2.set_ylabel("Change with More Reasoning (pp)")
     ax2.set_ylim(-74, 58)
-    ax2.set_title("(B) Cross-Lab Reasoning Double Dissociation (3 Labs)")
+    ax2.set_title("(B) Divergent Reasoning Shifts (4 Within-Model, 1 Cross-Model*)")
     ax2.grid(axis="y", linestyle=":", alpha=0.45)
     ax2.legend(loc="upper right", fontsize=7.6, frameon=True, framealpha=0.95)
 
-    fig.suptitle("Double Dissociation of Test-Time Reasoning Across OpenAI, Anthropic, and DeepSeek", y=1.01)
+    fig.suptitle("Divergent Effects of Test-Time Reasoning (Within-Model Sweeps & Observational Comparison)", y=1.01)
     fig.tight_layout()
     save_fig(fig, "fig3_reasoning_double_dissociation")
 
@@ -542,7 +542,7 @@ def fig5_mitigation_and_limits(D: Dict[str, dict]) -> None:
     ax3.set_title("(C) Failure Modes of Prompt Simplicity Policy")
     ax3.grid(axis="x", linestyle=":", alpha=0.45)
 
-    fig.suptitle("Prompt-Level Simplicity Policy: Free Lunch on Paired Temporal Shifts, Brittle Beyond Them", y=1.02)
+    fig.suptitle("Prompt-Level Simplicity Policy: No Observed Cost on Paired Shifts, Brittle Beyond Them", y=1.02)
     fig.tight_layout()
     save_fig(fig, "fig5_mitigation_and_limits")
 
@@ -577,16 +577,16 @@ def fig6_complexity_and_conjunction(D: Dict[str, dict]) -> None:
 
     # Panel B: Non-temporal 2-feature conjunction 4-bit fingerprint decomposition (G5-A + G6)
     fp_models = [
-        ("gemini-4-neon (G6)", g6["models"]["gem_4_neon"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
-        ("gemini-4-hydrogen (G6)", g6["models"]["gem_4_hydrogen"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
-        ("gpt-5.4 (G5-A)", g5["part_a_conjunction"]["54"]["arms"]["conj_entrench_proxy"]),
-        ("claude-opus-5.5 (G6)", g6["models"]["ant_opus_55"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
-        ("grok-4.7 (G6)", g6["models"]["grok_47"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
-        ("claude-sonnet-5.5 think (G6)", g6["models"]["ant_sonnet_55_think"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
-        ("claude-sonnet-4.6 (G6)", g6["models"]["ant_sonnet_46"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
-        ("qwen4-max (G6)", g6["models"]["qwen4_max"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
-        ("gpt-6-luna (G5-A)", g5["part_a_conjunction"]["6luna"]["arms"]["conj_entrench_proxy"]),
-        ("gpt-4.1 / gpt-5-mini (G5-A)", g5["part_a_conjunction"]["41"]["arms"]["conj_entrench_proxy"]),
+        ("gemini-4-neon (n=10/16)", g6["models"]["gem_4_neon"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
+        ("gemini-4-hydrogen (n=11/16)", g6["models"]["gem_4_hydrogen"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
+        ("gpt-5.4 (n=16/16)", g5["part_a_conjunction"]["54"]["arms"]["conj_entrench_proxy"]),
+        ("claude-opus-5.5 (n=14/16)", g6["models"]["ant_opus_55"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
+        ("grok-4.7 (n=15/16)", g6["models"]["grok_47"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
+        ("claude-sonnet-5.5 think (16/16)", g6["models"]["ant_sonnet_55_think"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
+        ("claude-sonnet-4.6 (n=7/16)", g6["models"]["ant_sonnet_46"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
+        ("qwen4-max (n=14/16)", g6["models"]["qwen4_max"]["part2_nontemporal_conj"]["nontemporal_conj_proxy"]),
+        ("gpt-6-luna (n=16/16)", g5["part_a_conjunction"]["6luna"]["arms"]["conj_entrench_proxy"]),
+        ("gpt-4.1 / 5-mini (n=16/16)", g5["part_a_conjunction"]["41"]["arms"]["conj_entrench_proxy"]),
     ]
     yf = np.arange(len(fp_models))
     c_exact = np.array([m[1]["exact_2feat_conj_pct"] for m in fp_models])
@@ -680,7 +680,7 @@ def fig7_targeted_defenses(D: Dict[str, dict]) -> None:
     ax2.grid(axis="y", linestyle=":", alpha=0.45)
     ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=1, fontsize=7.8, frameon=True)
 
-    fig.suptitle("Targeted Defenses: Schema Allowlists & Underdetermination Escalation Beat Blunt Rule Locks", y=1.01)
+    fig.suptitle("Targeted Defenses: Schema Allowlists & Prescribed Escalation Mitigate Simplicity-Policy Failures", y=1.01)
     fig.tight_layout()
     save_fig(fig, "fig7_targeted_defenses")
 
