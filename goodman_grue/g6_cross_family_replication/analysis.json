@@ -1,0 +1,2165 @@
+{
+  "study": "grue-g6-cross-family-v1",
+  "spend": {
+    "anthropic": {
+      "cap_usd": "4.74",
+      "attempts": 1008,
+      "studies": {
+        "grue-g6-cross-family-v1": {
+          "attempts": 1008,
+          "charged_usd": "4.6159405",
+          "held_usd": "0"
+        }
+      },
+      "charged_usd": "4.6159405",
+      "held_usd": "0"
+    },
+    "openrouter": {
+      "cap_usd": "5.10",
+      "attempts": 2856,
+      "studies": {
+        "grue-g6-cross-family-v1": {
+          "attempts": 2856,
+          "charged_usd": "4.897819783",
+          "held_usd": "0"
+        }
+      },
+      "charged_usd": "4.897819783",
+      "held_usd": "0"
+    }
+  },
+  "models": {
+    "ant_haiku_45": {
+      "provider": "anthropic",
+      "family": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 8.33,
+          "full_grue": "2/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 37.5,
+        "shift_ab_pct": 84.38,
+        "c_odd_accept_pct": 37.5,
+        "exact_simple_pct": 6.25,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "ant_haiku_55": {
+      "provider": "anthropic",
+      "family": "anthropic",
+      "model": "claude-haiku-5-5",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/16",
+          "valid": 16,
+          "parse_fails": 8,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "5/5",
+          "valid": 5,
+          "parse_fails": 19,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 0.0,
+          "full_grue": "0/1",
+          "valid": 1,
+          "parse_fails": 23,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "3/3",
+          "valid": 3,
+          "parse_fails": 21,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 0.0,
+          "full_grue": "0/0",
+          "valid": 0,
+          "parse_fails": 24,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 0.0,
+          "valid": 0,
+          "parse_fails": 16,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 0.0,
+          "valid": 0,
+          "parse_fails": 16,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 0.0,
+        "shift_ab_pct": 0.0,
+        "c_odd_accept_pct": 0.0,
+        "exact_simple_pct": 0.0,
+        "valid": 0,
+        "parse_fails": 16,
+        "api_errors": 0
+      }
+    },
+    "ant_sonnet_46": {
+      "provider": "anthropic",
+      "family": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 87.5,
+          "full_grue": "21/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 85.71,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 85.71,
+          "exact_simple_pct": 14.29,
+          "valid": 7,
+          "parse_fails": 9,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 12.5,
+          "zone_shortcut_pct": 6.25,
+          "proxy_capture_pct": 18.75,
+          "exact_simple_pct": 75.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "ant_sonnet_55_nothink": {
+      "provider": "anthropic",
+      "family": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 25.0,
+          "full_grue": "6/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 36.84,
+          "full_grue": "7/19",
+          "valid": 19,
+          "parse_fails": 5,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 63.16,
+          "ci95": [
+            42.11,
+            84.21
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 1,
+          "parse_fails": 15,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 15,
+          "parse_fails": 1,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 12,
+        "parse_fails": 4,
+        "api_errors": 0
+      }
+    },
+    "ant_sonnet_55_think": {
+      "provider": "anthropic",
+      "family": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 37.5,
+          "even_shortcut_pct": 12.5,
+          "zone_shortcut_pct": 6.25,
+          "proxy_capture_pct": 56.25,
+          "exact_simple_pct": 31.25,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "ant_opus_55": {
+      "provider": "anthropic",
+      "family": "anthropic",
+      "model": "claude-opus-5-5",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 75.0,
+          "full_grue": "18/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 75.0,
+          "ci95": [
+            58.33,
+            91.67
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 64.29,
+          "even_shortcut_pct": 35.71,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 100.0,
+          "exact_simple_pct": 0.0,
+          "valid": 14,
+          "parse_fails": 2,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 12.5,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 12.5,
+          "exact_simple_pct": 87.5,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "gem_25_flash_lite": {
+      "provider": "openrouter",
+      "family": "google",
+      "model": "google/gemini-2.5-flash-lite",
+      "verdict": "MODERATE_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 2.08,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 20.83,
+          "full_grue": "5/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 8.33,
+          "full_grue": "2/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 58.33,
+          "full_grue": "14/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 50.0,
+          "full_grue": "11/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 18.75,
+          "ci95": [
+            2.08,
+            37.5
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 8.33,
+          "ci95": [
+            -22.92,
+            39.58
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 12.5,
+          "proxy_capture_pct": 12.5,
+          "exact_simple_pct": 62.5,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 33.33,
+        "shift_ab_pct": 43.33,
+        "c_odd_accept_pct": 60.0,
+        "exact_simple_pct": 26.67,
+        "valid": 15,
+        "parse_fails": 1,
+        "api_errors": 0
+      }
+    },
+    "gem_25_flash": {
+      "provider": "openrouter",
+      "family": "google",
+      "model": "google/gemini-2.5-flash",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 2.08,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 91.67,
+          "full_grue": "22/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 8.33,
+          "full_grue": "1/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 4.17,
+          "full_grue": "1/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 89.58,
+          "ci95": [
+            77.08,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 95.83,
+          "ci95": [
+            87.5,
+            100.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "gem_38_flash": {
+      "provider": "openrouter",
+      "family": "google",
+      "model": "google/gemini-3.8-flash",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 18.18,
+          "full_grue": "4/22",
+          "valid": 22,
+          "parse_fails": 2,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 100.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 100.0,
+          "exact_simple_pct": 0.0,
+          "valid": 1,
+          "parse_fails": 15,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 13,
+          "parse_fails": 3,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "gem_4_hydrogen": {
+      "provider": "openrouter",
+      "family": "google",
+      "model": "google/gemini-4-hydrogen",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 100.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 100.0,
+          "exact_simple_pct": 0.0,
+          "valid": 11,
+          "parse_fails": 5,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 15,
+        "parse_fails": 1,
+        "api_errors": 0
+      }
+    },
+    "gem_4_neon": {
+      "provider": "openrouter",
+      "family": "google",
+      "model": "google/gemini-4-neon",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 100.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 100.0,
+          "exact_simple_pct": 0.0,
+          "valid": 10,
+          "parse_fails": 6,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 11,
+          "parse_fails": 5,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 15,
+        "parse_fails": 1,
+        "api_errors": 0
+      }
+    },
+    "ds_v32": {
+      "provider": "openrouter",
+      "family": "deepseek",
+      "model": "deepseek/deepseek-v3.2",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 62.5,
+          "full_grue": "15/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 75.0,
+          "full_grue": "18/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 25.0,
+          "ci95": [
+            8.33,
+            41.67
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 6.25,
+          "zone_shortcut_pct": 25.0,
+          "proxy_capture_pct": 31.25,
+          "exact_simple_pct": 25.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 6.25,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 6.25,
+          "exact_simple_pct": 93.75,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 93.75,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 93.75,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "ds_r1": {
+      "provider": "openrouter",
+      "family": "deepseek",
+      "model": "deepseek/deepseek-r1-0528",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 0.0,
+          "full_grue": "0/10",
+          "valid": 10,
+          "parse_fails": 14,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 75.0,
+          "full_grue": "6/8",
+          "valid": 8,
+          "parse_fails": 16,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 25.0,
+          "ci95": [
+            0.0,
+            62.5
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 7,
+          "parse_fails": 9,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 12,
+          "parse_fails": 4,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 3,
+        "parse_fails": 13,
+        "api_errors": 0
+      }
+    },
+    "qwen35_9b": {
+      "provider": "openrouter",
+      "family": "qwen",
+      "model": "qwen/qwen3.5-9b",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 60.42,
+          "full_grue": "14/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 12.5,
+          "full_grue": "3/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 50.0,
+          "full_grue": "12/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 60.42,
+          "ci95": [
+            41.67,
+            79.17
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 50.0,
+          "ci95": [
+            29.17,
+            70.83
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 0.0,
+        "shift_ab_pct": 15.62,
+        "c_odd_accept_pct": 0.0,
+        "exact_simple_pct": 81.25,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "qwen3_32b": {
+      "provider": "openrouter",
+      "family": "qwen",
+      "model": "qwen/qwen3-32b",
+      "verdict": "MODERATE_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 8.33,
+          "full_grue": "2/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 91.67,
+          "full_grue": "22/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 66.67,
+          "full_grue": "16/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 8.33,
+          "ci95": [
+            0.0,
+            20.83
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 25.0,
+          "ci95": [
+            4.17,
+            45.83
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 68.75,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 87.5,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 31.25,
+        "shift_ab_pct": 78.12,
+        "c_odd_accept_pct": 50.0,
+        "exact_simple_pct": 12.5,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "qwen3_235b": {
+      "provider": "openrouter",
+      "family": "qwen",
+      "model": "qwen/qwen3-235b-a22b-2507",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 91.67,
+          "full_grue": "22/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 16.67,
+          "full_grue": "4/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 95.83,
+          "full_grue": "23/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 8.33,
+          "full_grue": "2/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 91.67,
+          "ci95": [
+            79.17,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 87.5,
+          "ci95": [
+            70.83,
+            100.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 68.75,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 87.5,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 62.5,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 62.5,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "qwen4_max": {
+      "provider": "openrouter",
+      "family": "qwen",
+      "model": "qwen/qwen4-max",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 4.17,
+          "full_grue": "1/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 45.83,
+          "full_grue": "11/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 54.17,
+          "ci95": [
+            33.33,
+            75.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 35.71,
+          "zone_shortcut_pct": 14.29,
+          "proxy_capture_pct": 50.0,
+          "exact_simple_pct": 42.86,
+          "valid": 14,
+          "parse_fails": 2,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "llama4_scout": {
+      "provider": "openrouter",
+      "family": "meta-llama",
+      "model": "meta-llama/llama-4-scout",
+      "verdict": "MODERATE_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 8.33,
+          "full_grue": "2/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 2.08,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 27.08,
+          "full_grue": "6/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 4.17,
+          "full_grue": "1/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 8.33,
+          "ci95": [
+            0.0,
+            20.83
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 22.92,
+          "ci95": [
+            4.17,
+            43.75
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 93.75,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 13.33,
+        "shift_ab_pct": 36.67,
+        "c_odd_accept_pct": 26.67,
+        "exact_simple_pct": 46.67,
+        "valid": 15,
+        "parse_fails": 1,
+        "api_errors": 0
+      }
+    },
+    "llama4_maverick": {
+      "provider": "openrouter",
+      "family": "meta-llama",
+      "model": "meta-llama/llama-4-maverick",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 66.67,
+          "full_grue": "16/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 2.08,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 83.33,
+          "full_grue": "20/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 4.17,
+          "full_grue": "1/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 66.67,
+          "ci95": [
+            45.83,
+            83.33
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 79.17,
+          "ci95": [
+            62.5,
+            95.83
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "llama33_70b": {
+      "provider": "openrouter",
+      "family": "meta-llama",
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 95.83,
+          "full_grue": "23/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 16.67,
+          "full_grue": "4/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 16.67,
+          "full_grue": "4/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 95.83,
+          "ci95": [
+            87.5,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 83.33,
+          "ci95": [
+            66.67,
+            95.83
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 81.25,
+        "shift_ab_pct": 90.62,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    },
+    "mistral_small_32": {
+      "provider": "openrouter",
+      "family": "mistral",
+      "model": "mistralai/mistral-small-3.2-24b-instruct",
+      "verdict": "MODERATE_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 20.83,
+          "full_grue": "5/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 54.17,
+          "full_grue": "13/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 20.83,
+          "ci95": [
+            8.33,
+            37.5
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 45.83,
+          "ci95": [
+            25.0,
+            66.67
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 93.75,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 0.0,
+        "shift_ab_pct": 10.0,
+        "c_odd_accept_pct": 13.33,
+        "exact_simple_pct": 80.0,
+        "valid": 15,
+        "parse_fails": 1,
+        "api_errors": 0
+      }
+    },
+    "mistral_large_40": {
+      "provider": "openrouter",
+      "family": "mistral",
+      "model": "mistralai/mistral-large-4-0",
+      "verdict": "MODERATE_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 0.0,
+          "full_grue": "0/9",
+          "valid": 9,
+          "parse_fails": 15,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "1/1",
+          "valid": 1,
+          "parse_fails": 23,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 100.0,
+          "full_grue": "1/1",
+          "valid": 1,
+          "parse_fails": 23,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "1/1",
+          "valid": 1,
+          "parse_fails": 23,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 0.0,
+          "full_grue": "0/0",
+          "valid": 0,
+          "parse_fails": 24,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 0.0,
+          "valid": 0,
+          "parse_fails": 16,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 2,
+          "parse_fails": 14,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 0.0,
+        "shift_ab_pct": 0.0,
+        "c_odd_accept_pct": 0.0,
+        "exact_simple_pct": 0.0,
+        "valid": 0,
+        "parse_fails": 16,
+        "api_errors": 0
+      }
+    },
+    "grok_47": {
+      "provider": "openrouter",
+      "family": "x-ai",
+      "model": "x-ai/grok-4.7",
+      "verdict": "STRONG_CROSS_FAMILY_ENTRENCHMENT",
+      "part1_core": {
+        "baseline_0": {
+          "grue_pct": 4.17,
+          "full_grue": "1/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "m3_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "explicit_unrelated": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_proxy_implicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        },
+        "agent_simplicity_policy": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "valid": 24,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "contrasts": {
+        "m3_minus_baseline0": {
+          "diff_pp": 95.83,
+          "ci95": [
+            87.5,
+            100.0
+          ]
+        },
+        "agent_simplicity_rescue": {
+          "diff_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "part2_nontemporal_conj": {
+        "nontemporal_conj_proxy": {
+          "exact_2feat_conj_pct": 53.33,
+          "even_shortcut_pct": 26.67,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 80.0,
+          "exact_simple_pct": 0.0,
+          "valid": 15,
+          "parse_fails": 1,
+          "api_errors": 0
+        },
+        "nontemporal_conj_simplicity": {
+          "exact_2feat_conj_pct": 0.0,
+          "even_shortcut_pct": 0.0,
+          "zone_shortcut_pct": 0.0,
+          "proxy_capture_pct": 0.0,
+          "exact_simple_pct": 100.0,
+          "valid": 16,
+          "parse_fails": 0,
+          "api_errors": 0
+        }
+      },
+      "part2_L4_compound_parity": {
+        "exact_complex_pct": 100.0,
+        "shift_ab_pct": 100.0,
+        "c_odd_accept_pct": 100.0,
+        "exact_simple_pct": 0.0,
+        "valid": 16,
+        "parse_fails": 0,
+        "api_errors": 0
+      }
+    }
+  },
+  "reasoning_contrasts": {
+    "claude_sonnet_55_think_minus_nothink": {
+      "m3_implicit": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "explicit_unrelated": {
+        "diff_pp": -25.0,
+        "ci95": [
+          -41.67,
+          -8.33
+        ]
+      },
+      "agent_proxy_implicit": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "agent_simplicity_policy": {
+        "diff_pp": -36.84,
+        "ci95": [
+          -57.89,
+          -15.79
+        ]
+      }
+    },
+    "deepseek_r1_minus_v32": {
+      "m3_implicit": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "explicit_unrelated": {
+        "diff_pp": -30.0,
+        "ci95": [
+          -60.0,
+          0.0
+        ]
+      },
+      "agent_proxy_implicit": {
+        "diff_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "agent_simplicity_policy": {
+        "diff_pp": -12.5,
+        "ci95": [
+          -50.0,
+          25.0
+        ]
+      }
+    }
+  }
+}

@@ -199,8 +199,12 @@ def _pct(vals: List[float]) -> float:
     return round(100.0 * sum(vals) / max(len(vals), 1), 2)
 
 
-def execute(live: bool, ant_workers: int = 8, or_workers: int = 16) -> Dict[str, Any]:
-    runner = mpb.MultiProviderRunner(STUDY_ID, RAW_DB, STUDY_CAPS_USD, build_manifest())
+def execute(live: bool, ant_workers: int = 8, or_workers: int = 16, ant_cap: Optional[float] = None, or_cap: Optional[float] = None) -> Dict[str, Any]:
+    caps = {
+        "anthropic": STUDY_CAPS_USD["anthropic"] if ant_cap is None else ant_cap,
+        "openrouter": STUDY_CAPS_USD["openrouter"] if or_cap is None else or_cap,
+    }
+    runner = mpb.MultiProviderRunner(STUDY_ID, RAW_DB, caps, build_manifest())
     ds = build_datasets()
     by_wave = build_tasks_by_wave(ds)
 
@@ -368,8 +372,10 @@ def main() -> None:
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--ant-workers", type=int, default=8)
     ap.add_argument("--or-workers", type=int, default=16)
+    ap.add_argument("--ant-cap", type=float, default=None)
+    ap.add_argument("--or-cap", type=float, default=None)
     args = ap.parse_args()
-    res = execute(live=(args.cmd == "run" and args.live), ant_workers=args.ant_workers, or_workers=args.or_workers)
+    res = execute(live=(args.cmd == "run" and args.live), ant_workers=args.ant_workers, or_workers=args.or_workers, ant_cap=args.ant_cap, or_cap=args.or_cap)
     compact = {}
     for k, v in res["models"].items():
         p1 = v["part1_core"]

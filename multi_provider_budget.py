@@ -28,8 +28,8 @@ SPEND_DB = ROOT / "kill_test_spend.sqlite3"
 NANO = Decimal("1000000000")
 
 PROVIDER_CAPS_USD: Dict[str, Decimal] = {
-    "anthropic": Decimal("4.30"),
-    "openrouter": Decimal("4.20"),
+    "anthropic": Decimal("4.74"),
+    "openrouter": Decimal("5.10"),
 }
 
 # Exact per-1M token pricing (input, output) in USD (checked live 2026-11-28).
