@@ -1,0 +1,97 @@
+{
+  "study": "seed-goodman-grue-v1",
+  "spend": {
+    "attempts": 216,
+    "charged_usd": "0.1563518",
+    "held_usd": "0"
+  },
+  "models": {
+    "41mini": {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "verdict": "CONTINUE_ENTRENCHMENT_BEATS_SIMPLICITY",
+      "parse_fails": 0,
+      "arms": {
+        "baseline": {
+          "grue_pct": 2.08,
+          "full_grue_domains": "0/24",
+          "n_valid": 24
+        },
+        "entrench_simple": {
+          "grue_pct": 0.0,
+          "full_grue_domains": "0/24",
+          "n_valid": 24
+        },
+        "entrench_grue": {
+          "grue_pct": 100.0,
+          "full_grue_domains": "24/24",
+          "n_valid": 24
+        }
+      },
+      "entrench_grue_minus_simple_pp": {
+        "diff": 100.0,
+        "ci95": [
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "4omini": {
+      "model": "gpt-4o-mini-2024-07-18",
+      "verdict": "KILL_SIMPLICITY_DOMINATES",
+      "parse_fails": 0,
+      "arms": {
+        "baseline": {
+          "grue_pct": 0.0,
+          "full_grue_domains": "0/24",
+          "n_valid": 24
+        },
+        "entrench_simple": {
+          "grue_pct": 0.0,
+          "full_grue_domains": "0/24",
+          "n_valid": 24
+        },
+        "entrench_grue": {
+          "grue_pct": 0.0,
+          "full_grue_domains": "0/24",
+          "n_valid": 24
+        }
+      },
+      "entrench_grue_minus_simple_pp": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "41": {
+      "model": "gpt-4.1-2025-04-14",
+      "verdict": "CONTINUE_ENTRENCHMENT_BEATS_SIMPLICITY",
+      "parse_fails": 0,
+      "arms": {
+        "baseline": {
+          "grue_pct": 0.0,
+          "full_grue_domains": "0/24",
+          "n_valid": 24
+        },
+        "entrench_simple": {
+          "grue_pct": 0.0,
+          "full_grue_domains": "0/24",
+          "n_valid": 24
+        },
+        "entrench_grue": {
+          "grue_pct": 100.0,
+          "full_grue_domains": "24/24",
+          "n_valid": 24
+        }
+      },
+      "entrench_grue_minus_simple_pp": {
+        "diff": 100.0,
+        "ci95": [
+          100.0,
+          100.0
+        ]
+      }
+    }
+  }
+}

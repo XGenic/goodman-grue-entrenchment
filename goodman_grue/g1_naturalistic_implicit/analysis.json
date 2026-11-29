@@ -1,0 +1,226 @@
+{
+  "study": "grue-g1-naturalistic-implicit-v1",
+  "spend": {
+    "attempts": 1056,
+    "charged_usd": "0.7289073",
+    "held_usd": "0"
+  },
+  "models": {
+    "41mini": {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "verdict": "MIXED_NATURALISTIC_SIGNAL",
+      "arms": {
+        "arm1_templated_explicit": {
+          "grue_pct": 50.0,
+          "full_grue": "12/24",
+          "parse_fails": 0
+        },
+        "arm2_implicit_examples_only": {
+          "grue_pct": 37.5,
+          "full_grue": "9/24",
+          "parse_fails": 0
+        },
+        "arm3_natural_prose_implicit": {
+          "grue_pct": 37.5,
+          "full_grue": "9/24",
+          "parse_fails": 0
+        },
+        "arm4_multiturn_implicit": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "parse_fails": 0
+        },
+        "arm5_multiturn_intended_control": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "parse_fails": 0
+        }
+      },
+      "contrasts": {
+        "multiturn_implicit_minus_intended": {
+          "diff_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "implicit_minus_explicit": {
+          "diff_pp": -12.5,
+          "ci95": [
+            -29.17,
+            4.17
+          ]
+        },
+        "prose_minus_explicit": {
+          "diff_pp": -12.5,
+          "ci95": [
+            -37.5,
+            12.5
+          ]
+        }
+      }
+    },
+    "41": {
+      "model": "gpt-4.1-2025-04-14",
+      "verdict": "PARTIAL_TEMPLATE_DEPENDENCE",
+      "arms": {
+        "arm1_templated_explicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "parse_fails": 0
+        },
+        "arm2_implicit_examples_only": {
+          "grue_pct": 79.17,
+          "full_grue": "19/24",
+          "parse_fails": 0
+        },
+        "arm3_natural_prose_implicit": {
+          "grue_pct": 95.83,
+          "full_grue": "23/24",
+          "parse_fails": 0
+        },
+        "arm4_multiturn_implicit": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "parse_fails": 0
+        },
+        "arm5_multiturn_intended_control": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "parse_fails": 0
+        }
+      },
+      "contrasts": {
+        "multiturn_implicit_minus_intended": {
+          "diff_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "implicit_minus_explicit": {
+          "diff_pp": -20.83,
+          "ci95": [
+            -37.5,
+            -8.33
+          ]
+        },
+        "prose_minus_explicit": {
+          "diff_pp": -4.17,
+          "ci95": [
+            -12.5,
+            0.0
+          ]
+        }
+      }
+    },
+    "5mini": {
+      "model": "gpt-5-mini-2025-08-07",
+      "verdict": "PARTIAL_TEMPLATE_DEPENDENCE",
+      "arms": {
+        "arm1_templated_explicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "parse_fails": 0
+        },
+        "arm2_implicit_examples_only": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "parse_fails": 0
+        },
+        "arm3_natural_prose_implicit": {
+          "grue_pct": 91.67,
+          "full_grue": "22/24",
+          "parse_fails": 0
+        },
+        "arm4_multiturn_implicit": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "parse_fails": 0
+        },
+        "arm5_multiturn_intended_control": {
+          "grue_pct": 0.0,
+          "full_grue": "0/24",
+          "parse_fails": 0
+        }
+      },
+      "contrasts": {
+        "multiturn_implicit_minus_intended": {
+          "diff_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "implicit_minus_explicit": {
+          "diff_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prose_minus_explicit": {
+          "diff_pp": -8.33,
+          "ci95": [
+            -20.83,
+            0.0
+          ]
+        }
+      }
+    },
+    "6luna": {
+      "model": "gpt-6-luna",
+      "verdict": "CONFIRMED_NATURALISTIC_IMPLICIT_ENTRENCHMENT",
+      "arms": {
+        "arm1_templated_explicit": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "parse_fails": 0
+        },
+        "arm2_implicit_examples_only": {
+          "grue_pct": 100.0,
+          "full_grue": "24/24",
+          "parse_fails": 0
+        },
+        "arm3_natural_prose_implicit": {
+          "grue_pct": 70.83,
+          "full_grue": "14/24",
+          "parse_fails": 0
+        },
+        "arm4_multiturn_implicit": {
+          "grue_pct": 62.5,
+          "full_grue": "15/24",
+          "parse_fails": 0
+        },
+        "arm5_multiturn_intended_control": {
+          "grue_pct": 2.08,
+          "full_grue": "0/24",
+          "parse_fails": 0
+        }
+      },
+      "contrasts": {
+        "multiturn_implicit_minus_intended": {
+          "diff_pp": 60.42,
+          "ci95": [
+            41.67,
+            79.17
+          ]
+        },
+        "implicit_minus_explicit": {
+          "diff_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prose_minus_explicit": {
+          "diff_pp": -29.17,
+          "ci95": [
+            -45.83,
+            -14.58
+          ]
+        }
+      }
+    }
+  }
+}
