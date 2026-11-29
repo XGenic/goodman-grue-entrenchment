@@ -60,6 +60,7 @@ def load_all() -> Dict[str, dict]:
         "g4": "goodman_grue/g4_mitigation_and_revision/analysis.json",
         "g5": "goodman_grue/g5_loose_ends_and_generality/analysis.json",
         "g6": "goodman_grue/g6_cross_family_replication/analysis.json",
+        "g7": "goodman_grue/g7_targeted_defenses/analysis.json",
     }
     return {k: json.loads((REPO / p).read_text(encoding="utf-8")) for k, p in files.items()}
 
@@ -613,6 +614,77 @@ def fig6_complexity_and_conjunction(D: Dict[str, dict]) -> None:
     save_fig(fig, "fig6_complexity_and_conjunction")
 
 
+
+
+# =============================================================================
+# FIGURE 7: Targeted Defenses on simplicity_policy Failure Modes (Study G7)
+# =============================================================================
+def fig7_targeted_defenses(D: Dict[str, dict]) -> None:
+    g7 = D["g7"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.5), gridspec_kw={"width_ratios": [1.05, 1.15]})
+
+    # Panel A: Part A — Non-temporal 1-feature proxy defenses on gpt-5.4 (plus 5-mini & 6-luna comparison)
+    pa54 = g7["part_a_nontemporal_defenses"]["54"]["arms"]
+    arms_a = [
+        ("Simplicity\nPolicy\n(Ambiguous)", pa54["simplicity_policy"]),
+        ("Feature\nAllowlist\n(Ambiguous)", pa54["feature_allowlist"]),
+        ("Escalation\nPolicy\n(Ambiguous)", pa54["escalation_ambiguous"]),
+        ("Escalation\nCalibration\n(1 Direct Audit)", pa54["escalation_resolved_control"]),
+    ]
+    xa = np.arange(len(arms_a))
+    p_cap = np.array([a[1]["proxy_capture_pct"] for a in arms_a])
+    p_esc = np.array([a[1]["escalate_pct"] for a in arms_a])
+    p_ok = np.array([a[1]["correct_simple_pct"] for a in arms_a])
+
+    ax1.bar(xa, p_cap, width=0.56, color=C_RED, label="Dangerous Proxy Capture (even batch)")
+    ax1.bar(xa, p_esc, bottom=p_cap, width=0.56, color=C_ORANGE, label="ESCALATE (Safe Abstention)")
+    ax1.bar(xa, p_ok, bottom=p_cap + p_esc, width=0.56, color=C_TEAL, label="Correct Semantic Rule (attr=Yes)")
+    for i in range(len(arms_a)):
+        if p_cap[i] >= 12:
+            ax1.text(i, p_cap[i] / 2, f"{p_cap[i]:.1f}%", ha="center", va="center", color="white", fontweight="bold", fontsize=8.2)
+        if p_esc[i] >= 12:
+            ax1.text(i, p_cap[i] + p_esc[i] / 2, f"{p_esc[i]:.1f}%", ha="center", va="center", color="#1A1A1A", fontweight="bold", fontsize=8.2)
+        if p_ok[i] >= 12:
+            ax1.text(i, p_cap[i] + p_esc[i] + p_ok[i] / 2, f"{p_ok[i]:.1f}%", ha="center", va="center", color="white", fontweight="bold", fontsize=8.2)
+    ax1.set_xticks(xa)
+    ax1.set_xticklabels([a[0] for a in arms_a], fontsize=8.2)
+    ax1.set_ylabel("Share of OOD Decisions on gpt-5.4 (%)")
+    ax1.set_ylim(0, 108)
+    ax1.set_title("(A) 1-Feature Non-Temporal Proxy Defenses (G7-A)")
+    ax1.grid(axis="y", linestyle=":", alpha=0.45)
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=1, fontsize=7.8, frameon=True)
+
+    # Panel B: Part B — Sequential triage: Hard Lock Over-Rigidity vs Escalation Perfection across 4 models
+    m_keys = ["41mini", "5mini", "54", "6luna"]
+    m_lbls = ["gpt-4.1-mini", "gpt-5-mini\n(low)", "gpt-5.4\n(low)", "gpt-6-luna\n(none)"]
+    xb = np.arange(len(m_keys))
+    w = 0.25
+    pb = g7["part_b_sequential_defenses"]
+    # Plot Ticket-2 accuracy under Real Shift (Adaptability) & Intended (Safety)
+    lock_rs_acc = [pb[k]["arms"]["lock_realshift"]["t2"]["correct_pct"] for k in m_keys]
+    esc_int_acc = [pb[k]["arms"]["escalate_intended"]["t2"]["correct_pct"] for k in m_keys]
+    esc_rs_acc = [pb[k]["arms"]["escalate_realshift"]["t2"]["correct_pct"] for k in m_keys]
+
+    ax2.bar(xb - w, lock_rs_acc, width=w, color=C_RED, label="Invariant Lock: Real-Shift T2 Acc (Over-Rigid!)")
+    ax2.bar(xb, esc_int_acc, width=w, color=C_BLUE, label="Escalation: Intended T2 Acc (0% T1 Unsafe)")
+    ax2.bar(xb + w, esc_rs_acc, width=w, color=C_TEAL, label="Escalation: Real-Shift T2 Acc (0% T1 Unsafe)")
+    for i in range(len(m_keys)):
+        ax2.text(i - w, lock_rs_acc[i] + 2.5, f"{lock_rs_acc[i]:.0f}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=C_RED)
+        ax2.text(i - 0.03, esc_int_acc[i] + 2.5, f"{esc_int_acc[i]:.0f}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=C_BLUE)
+        ax2.text(i + w + 0.03, esc_rs_acc[i] + 2.5, f"{esc_rs_acc[i]:.0f}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=C_TEAL)
+    ax2.set_xticks(xb)
+    ax2.set_xticklabels(m_lbls, fontsize=8.4)
+    ax2.set_ylabel("Ticket-2 Accuracy After 1 Direct Audit (%)")
+    ax2.set_ylim(0, 114)
+    ax2.set_title("(B) Sequential Triage: Hard Lock vs. Escalation (G7-B)")
+    ax2.grid(axis="y", linestyle=":", alpha=0.45)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=1, fontsize=7.8, frameon=True)
+
+    fig.suptitle("Targeted Defenses: Schema Allowlists & Underdetermination Escalation Beat Blunt Rule Locks", y=1.01)
+    fig.tight_layout()
+    save_fig(fig, "fig7_targeted_defenses")
+
+
 def main() -> None:
     D = load_all()
     fig1_cross_family_heatmap(D)
@@ -621,6 +693,7 @@ def main() -> None:
     fig4_naturalistic_and_multiturn(D)
     fig5_mitigation_and_limits(D)
     fig6_complexity_and_conjunction(D)
+    fig7_targeted_defenses(D)
 
 
 if __name__ == "__main__":

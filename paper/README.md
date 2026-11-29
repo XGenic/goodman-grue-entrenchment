@@ -1,16 +1,14 @@
 # Preprint Artifacts
 
-- **`preprint.md`**: Full Markdown manuscript with embedded 300-DPI PNG figures (directly readable on GitHub).
-- **`main.tex`**: arXiv-ready LaTeX manuscript referencing the vector PDF figures in `figures/`.
-- **`generate_figures.py`**: Reproducible figure-generation script reading 100% of numbers directly from the 8 frozen `analysis.json` files (zero hardcoded results).
-- **`figures/`**: All 6 publication-grade figures in both vector `.pdf` and 300-DPI `.png` formats.
+- **`PAPER.pdf`**: Compiled publication-ready preprint PDF (built directly from `PAPER.typ` via `build_pdf.py`).
+- **`PAPER.md`**: Full Markdown manuscript with embedded 300-DPI PNG figures (readable directly on GitHub).
+- **`main.tex`**: Optional arXiv-ready LaTeX source referencing the vector PDF figures in `figures/`.
+- **`generate_figures.py`**: Reproducible figure pipeline reading 100% of data directly from the 9 frozen `analysis.json` files (zero hardcoded results).
+- **`figures/`**: All 7 publication-grade figures in both vector `.pdf` and 300-DPI `.png` formats.
 
-## Regenerating Figures & Compiling PDF
+## Rebuilding Figures & PDF
 
 ```bash
-# 1. Regenerate all 6 figures from frozen analysis.json files
 .venv/bin/python paper/generate_figures.py
-
-# 2. Compile LaTeX preprint (requires TeX Live / Overleaf / arXiv)
-cd paper && pdflatex main.tex && pdflatex main.tex
+.venv/bin/python paper/build_pdf.py
 ```

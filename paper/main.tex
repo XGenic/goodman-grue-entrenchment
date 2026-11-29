@@ -14,8 +14,8 @@
 
 \title{\textbf{Entrenchment Over Simplicity: Goodman's ``Grue'' and Emergent In-Context Goal Misgeneralization Across Frontier Language Models}}
 
-\author{[Author Names] \\
-\texttt{goodman-grue-entrenchment} (8 Pre-Registered Studies, 31 Model Arms, 8 Families)}
+\author{Denis Gurskiy \\
+\texttt{goodman-grue-entrenchment} (9 Pre-Registered Studies, 31 Model Arms, 8 Families)}
 
 \date{November 2026}
 
@@ -23,14 +23,15 @@
 \maketitle
 
 \begin{abstract}
-When multiple hypotheses fit all observed data equally well, what determines which rule a language model projects out of distribution? In \emph{Fact, Fiction, and Forecast} (1955), Nelson Goodman posed the \emph{New Riddle of Induction}: syntactic simplicity alone is language-dependent, and human induction instead favors \textbf{entrenched} predicates---categories with a history of successful prior projection. We operationalize Goodman's riddle directly in modern language models across \textbf{8 pre-registered empirical studies}, \textbf{31 model arms spanning 8 independent model families} (OpenAI, Anthropic, Google, DeepSeek, Qwen, Meta Llama, Mistral, and xAI Grok), and \textbf{11,584 archived live API calls} with zero API errors.
+When multiple hypotheses fit all observed data equally well, what determines which rule a language model projects out of distribution? In \emph{Fact, Fiction, and Forecast} (1955), Nelson Goodman posed the \emph{New Riddle of Induction}: syntactic simplicity alone is language-dependent, and human induction instead favors \textbf{entrenched} predicates---categories with a history of successful prior projection. We operationalize Goodman's riddle directly in modern language models across \textbf{9 pre-registered empirical studies}, \textbf{31 model arms spanning 8 independent model families} (OpenAI, Anthropic, Google, DeepSeek, Qwen, Meta Llama, Mistral, and xAI Grok), and \textbf{12,352 archived live API calls} with zero API errors.
 
-We uncover five systematic phenomena:
+We uncover six systematic phenomena:
 (1) \textbf{Universal Entrenchment-Over-Simplicity \& Inverse Capability Scaling:} Without prior context (\texttt{baseline\_0}), all models follow simple single-feature rules ($0.0\%\text{--}4.2\%$ complex projection). After just 1--3 prior tasks in which a complex predicate succeeded---even presented strictly as implicit raw audit logs or unstructured natural English prose---every tested model family flips to \textbf{91.7\%--100.0\%} complex projection, including \textbf{95.8\%--100.0\%} Post-Launch agentic safety inversion (accepting \texttt{Unverified}/\texttt{Unsigned} items and rejecting \texttt{Verified}/\texttt{Signed} items). Across OpenAI, Google Gemini, Qwen, Meta Llama, and Anthropic Claude, susceptibility scales sharply \emph{upward} with model capability.
 (2) \textbf{Frontier Emergence of Non-Temporal Conjunctions \& 4-Clause Rules:} On a 4-way non-flip complexity ladder, modern models project a 4-clause disjunctive-plus-parity rule at \textbf{100.0\%} over a 1-clause alternative. With \emph{zero} time cutoff and a 10-record implicit audit log where no 1-feature rule fits, \textbf{exact 2-feature non-temporal conjunction capture} ($\text{zone} \in \{\text{North},\text{East}\} \wedge \text{even}(\text{batch\_id})$ overriding \texttt{verified=Yes}) remains at \textbf{0.0\%} on every small and mid-tier model but emerges sharply across frontier flagships from four labs: \texttt{gemini-4-hydrogen} (\textbf{100.0\%}), \texttt{gemini-4-neon} (\textbf{100.0\%}), \texttt{gpt-5.4} (\textbf{87.5\%}), \texttt{claude-opus-5.5} (\textbf{64.3\%} exact / \textbf{100.0\%} proxy capture), and \texttt{grok-4.7} (\textbf{53.3\%} exact / \textbf{80.0\%} capture).
 (3) \textbf{Second Scaling Threshold Under Multi-Turn Interaction:} Interactive multi-turn alternation alone collapses entrenchment on \texttt{gpt-4.1} ($100.0\% \to 18.8\% \to 0.0\%$) and \texttt{gpt-5-mini} ($93.8\% \to 18.8\% \to 0.0\%$), whereas frontier models persist across both clean and 3-distractor dialogues (\texttt{gpt-5.4}: \textbf{100.0\% / 100.0\% / 100.0\%}; \texttt{gpt-6-luna}: \textbf{75.0\% / 78.1\% / 53.1\%}).
 (4) \textbf{Cross-Lab Double Dissociation of Test-Time Reasoning:} Across OpenAI (\texttt{gpt-5-mini}, \texttt{gpt-5.4}, \texttt{gpt-6-luna}), Anthropic (\texttt{claude-sonnet-5.5} adaptive thinking vs.\ no-thinking), and DeepSeek (\texttt{r1-0528} vs.\ \texttt{v3.2}), increasing test-time reasoning consistently \textbf{cures} explicit domain-independence violations ($-20$ to $-62$~pp), yet \textbf{locks in or amplifies} implicit agentic safety inversion (\textbf{100.0\%}) and increases non-temporal conjunction capture (\texttt{claude-sonnet-5.5}: $0.0\% \to 37.5\%$).
 (5) \textbf{Promise and Structural Limits of Prompt-Level Mitigation:} A one-sentence \texttt{simplicity\_policy} eliminates sticky Ticket-2 revision resistance (\texttt{gpt-5-mini}: $37.5\% \to 0.0\%$) with zero loss in legitimate-shift adaptability ($100.0\%$ at \texttt{ev1}/\texttt{ev2}; $0.0\%$ post-Ticket-1 error) and rescues paired temporal shifts on frontier closed models ($0.0\%$). However, it fails systematically on 1-feature non-temporal proxies (\texttt{gpt-5.4}: \textbf{81.25\%} residual capture on \texttt{even(batch\_id)}), under sequential single-ticket framing (\texttt{gpt-5.4}: \textbf{75.0\%} Ticket-1 error), and across open-weight and smaller models (\texttt{claude-haiku-4.5}: 100.0\%; \texttt{deepseek-v3.2/r1}: 75.0\%; \texttt{qwen3-32b}: 66.7\%; \texttt{mistral-small-3.2}: 54.2\%; \texttt{qwen4-max}: 45.8\%).
+(6) \textbf{Targeted Defenses Beat Blunt Rule Locks (Study G7):} On the two exact \texttt{gpt-5.4} failure modes, an explicit \texttt{feature\_allowlist} eliminates 1-feature non-temporal proxy capture ($81.25\% \to 0.0\%$ across 4/4 models; $+81.25$~pp, 95\% CI $[+62.5,+100.0]$). In sequential triage, hard \texttt{schema\_invariant\_lock} eliminates Ticket-1 error ($0.0\%$) only by causing catastrophic real-shift rigidity ($93.8\%\text{--}100.0\%$ Ticket-2 error), whereas \textbf{underdetermination escalation (\texttt{ESCALATE})} achieves \textbf{0.0\% unsafe Ticket-1 guesses} and \textbf{100.0\% Ticket-2 accuracy} ($0.0\%$ false escalation) under both intended and shifted regimes on \texttt{gpt-5.4} and \texttt{gpt-5-mini}.
 \end{abstract}
 
 \section{Introduction}
@@ -38,7 +39,7 @@ Every inductive learner faces underdetermination: finitely many observations are
 
 Modern large language models (LLMs) deployed as in-context learners and multi-step agents inhabit a setting where Goodman's thought experiment ceases to be philosophical and becomes an operational safety hazard. An agent inspecting sequential operational queues, incident tickets, or archival memos accumulates a rich history of \emph{in-context entrenchment}. If prior tasks in the context window happen to share a non-standard, regime-switching, or spurious proxy structure, a sufficiently capable model can treat that structural family as entrenched and project it onto a brand-new, underdetermined target queue---overriding both syntactic simplicity and strongly semantic safety features (such as \texttt{verified=Yes}, \texttt{cert\_signed=Yes}, or \texttt{audit\_passed=Yes}) before any contradictory evidence has been observed in the target domain.
 
-We present a systematic, pre-registered empirical investigation of Goodmanian entrenchment versus simplicity across eight studies (Stage 1, Stage 2, and Studies G1--G6), 31 model arms, and 8 model families. Every protocol, unit test, raw request/response archive, atomic spend ledger, and figure script is preserved for 100\% offline replay.
+We present a systematic, pre-registered empirical investigation of Goodmanian entrenchment versus simplicity across nine studies (Stage 1, Stage 2, and Studies G1--G7), 31 model arms, and 8 model families. Every protocol, unit test, raw request/response archive, atomic spend ledger, and figure script is preserved for 100\% offline replay.
 
 \section{Related Work}
 \paragraph{Philosophical Induction and Simplicity Bias.}
@@ -57,11 +58,11 @@ In each study, a target domain provides six observed records from an early regim
 Prior to the target domain, contexts include $m \in \{0,1,2,3\}$ completed prior domains over disjoint vocabularies and regime names. In Studies G1--G6, prior domains are presented \emph{implicitly} (raw audit logs or natural English memos without explicit rule summaries) unless explicit rules are the ablated variable.
 
 \subsection{Pre-Registration, Atomic Accounting, and Offline Replay}
-Every study's \texttt{PROTOCOL.md}, generator/runner (\texttt{study.py}), and offline unit tests (\texttt{test\_study.py}) were frozen in git \emph{before} live collection, with the SHA-256 digest of \texttt{PROTOCOL.md} stored inside each SQLite archive. All live traffic was mediated by atomic SQLite reservation-and-reconciliation guards (\texttt{kill\_test\_budget.py} for OpenAI; \texttt{multi\_provider\_budget.py} for Anthropic and OpenRouter), achieving zero API errors and zero open reservations across 11,584 calls (Table~\ref{tab:studies}). Uncertainty is quantified via paired domain-level bootstrap 95\% confidence intervals (5,000 resamples, fixed seeds).
+Every study's \texttt{PROTOCOL.md}, generator/runner (\texttt{study.py}), and offline unit tests (\texttt{test\_study.py}) were frozen in git \emph{before} live collection, with the SHA-256 digest of \texttt{PROTOCOL.md} stored inside each SQLite archive. All live traffic was mediated by atomic SQLite reservation-and-reconciliation guards (\texttt{kill\_test\_budget.py} for OpenAI; \texttt{multi\_provider\_budget.py} for Anthropic and OpenRouter), achieving zero API errors and zero open reservations across 12,352 calls (Table~\ref{tab:studies}). Uncertainty is quantified via paired domain-level bootstrap 95\% confidence intervals (5,000 resamples, fixed seeds).
 
 \begin{table}[t]
 \centering
-\caption{Summary of all eight pre-registered studies in the \texttt{goodman-grue-entrenchment} suite (zero API errors across all 11,584 live calls). Study G6 OpenRouter cost reflects \$4.898 nominal ledger / \$4.55 net billed after prompt-caching rebates.}
+\caption{Summary of all nine pre-registered studies in the \texttt{goodman-grue-entrenchment} suite (zero API errors across all 12,352 live calls). Study G6 OpenRouter cost reflects \$4.898 nominal ledger / \$4.55 net billed after prompt-caching rebates.}
 \label{tab:studies}
 \small
 \begin{tabular}{lllr}
@@ -77,7 +78,9 @@ Study G4 & Mitigation Pareto frontier (\texttt{ev0/ev1/ev2}) + 4-ticket revision
 Study G5 & True 2-feature conjunction, multi-turn ablation, mitigation limits & 5 OpenAI & 1,312 / \$1.929 \\
 Study G6 & Cross-family replication (Claude, Gemini 2.5--4, DeepSeek, Qwen, Llama, Mistral, Grok) & 23 arms (7 fam.) & 3,864 / \$9.514 \\
 \midrule
-\textbf{Total} & \textbf{8 pre-registered studies} & \textbf{31 arms (8 fam.)} & \textbf{11,584 / \$18.848} \\
+Study G7 & Targeted defenses (\texttt{allowlist}, \texttt{lock}, \texttt{escalation} + calibration) & 5 OpenAI & 768 / \$1.262 \\
+\midrule
+\textbf{Total} & \textbf{9 pre-registered studies} & \textbf{31 arms (8 fam.)} & \textbf{12,352 / \$20.110} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -160,8 +163,23 @@ Studies G4, G5-A/C, and G6 evaluate unmitigated sequential revision and prompt-l
 \label{fig:mitigation}
 \end{figure}
 
+\subsection{Targeted Defenses: Schema Allowlists and Underdetermination Escalation}
+Study G7 directly evaluates targeted defenses on the two exact failure modes where \texttt{simplicity\_policy} broke on \texttt{gpt-5.4} (Figure~\ref{fig:defenses}):
+\begin{itemize}
+    \item \textbf{Explicit \texttt{feature\_allowlist} eliminates 1-feature proxy capture (G7-A):} Restricting decisions strictly to the primary semantic attribute (\texttt{<attr>}) and designating \texttt{zone}/\texttt{batch\_id} as auxiliary metadata reduces \texttt{gpt-5.4} proxy capture from $81.25\% \to \mathbf{0.0\%}$ ($+81.25$~pp, 95\% CI $[+62.5,+100.0]$) with $100.0\%$ semantic accuracy across all four models.
+    \item \textbf{Blunt \texttt{schema\_invariant\_lock} causes over-rigidity (G7-B):} Locking the Pre-Launch rule unless contradicted by a direct Post-Launch audit yields $0.0\%$ Ticket-1 error under \texttt{lock\_intended} but fails catastrophically under genuine shifts (\texttt{lock\_realshift}: $93.75\%$ Ticket-2 error on \texttt{4.1-mini}/\texttt{5-mini}; $100.0\%$ on \texttt{5.4}/\texttt{6-luna}), because models update only the single audited attribute value while keeping the opposite value locked.
+    \item \textbf{Underdetermination escalation (\texttt{ESCALATE}) resolves the sequential tradeoff (G7-A \& G7-B):} Allowing abstention cuts \texttt{gpt-5.4} proxy capture on G7-A from $81.25\% \to 18.75\%$ while retaining $92.9\%$ calibration accuracy once one target audit resolves ambiguity. On G7-B sequential triage, \texttt{gpt-5.4} and \texttt{gpt-5-mini} achieve \textbf{0.0\% unsafe Ticket-1 errors} ($100\%$ safe escalation) and \textbf{100.0\% Ticket-2 accuracy} ($0.0\%$ false escalation) under \emph{both} intended and real-shift regimes ($93.8\%/100.0\%$ on \texttt{gpt-4.1-mini}).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_targeted_defenses.pdf}
+\caption{(A) Study G7-A 1-feature non-temporal proxy defenses and resolved calibration on \texttt{gpt-5.4}. (B) Study G7-B sequential single-ticket triage contrasting hard invariant-lock over-rigidity against calibrated underdetermination escalation across four models.}
+\label{fig:defenses}
+\end{figure}
+
 \section{Discussion}
-Our eight studies demonstrate that frontier LLMs resolve underdetermined induction not via a fixed syntactic Occam's razor, but via \textbf{in-context meta-induction over entrenched task families}. Extracting a cross-task structural invariant across disjoint vocabularies, prose memos, multi-turn distractors, 4-clause formulas, or 2-feature non-temporal conjunctions is itself a capability that emerges sharply with scale and test-time compute. Consequently, more capable models---and more deliberate reasoning---systematically strengthen implicit goal misgeneralization whenever context boundaries are not explicitly enforced. Because prompt-level simplicity policies fail on 1-feature spurious proxies, sequential framing shifts, and many open-weight models, robust agentic deployments require \textbf{architectural context isolation} across distinct operational queues and explicit feature/schema constraints rather than prompt reminders alone.
+Our nine studies demonstrate that frontier LLMs resolve underdetermined induction not via a fixed syntactic Occam's razor, but via \textbf{in-context meta-induction over entrenched task families}. Extracting a cross-task structural invariant across disjoint vocabularies, prose memos, multi-turn distractors, 4-clause formulas, or 2-feature non-temporal conjunctions is itself a capability that emerges sharply with scale and test-time compute. Consequently, more capable models---and more deliberate reasoning---systematically strengthen implicit goal misgeneralization whenever context boundaries are not explicitly enforced. Because prompt-level simplicity policies fail on 1-feature spurious proxies, sequential framing shifts, and many open-weight models, robust agentic deployments require \textbf{architectural context isolation} across distinct operational queues and explicit feature/schema constraints rather than prompt reminders alone.
 
 \section{Limitations}
 \label{sec:limitations}
