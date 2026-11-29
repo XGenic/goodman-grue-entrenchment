@@ -90,6 +90,18 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
     ]
 
     # Build ordered rows: (family, display_label, [7 values or None])
+    # Non-identical OpenAI proxy conditions are explicitly flagged with superscripts:
+    #   a: explicit-rule prior summaries (Stage 2 / G2) rather than raw-log priors (G1 / G6)
+    #   b: natural English prose memos (G5-B, n=16) rather than raw logs (n=24)
+    #   c: temporal explicit_simplicity control (Stage 2) rather than agentic simplicity_policy (G4 / G6)
+    #   d: 3-prior simple-intended agentic control (G2) rather than 0-prior temporal baseline
+    cell_notes: Dict[Tuple[int, int], str] = {
+        (0, 1): "a", (0, 2): "a", (0, 3): "a", (0, 4): "c",
+        (1, 2): "a",
+        (2, 2): "a",
+        (3, 0): "d", (3, 1): "b", (3, 2): "a",
+        (4, 2): "a", (4, 4): "c",
+    }
     rows: List[Tuple[str, str, List[Optional[float]]]] = [
         # OpenAI (from Stage 2, G1, G2, G3, G4, G5)
         ("OpenAI", "gpt-4o-mini", [
@@ -193,6 +205,7 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
     im = ax.imshow(mat, cmap=cmap, vmin=0, vmax=100, aspect="auto")
 
     # Cell annotations
+    sup_map = {"a": "ᵃ", "b": "ᵇ", "c": "ᶜ", "d": "ᵈ"}
     for i in range(n_rows):
         for j in range(n_cols):
             val = mat[i, j]
@@ -201,7 +214,8 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
             else:
                 txt_col = "white" if val >= 62 else "#1A1A1A"
                 weight = "bold" if val >= 50 else "normal"
-                ax.text(j, i, f"{val:.0f}%", ha="center", va="center", color=txt_col, fontsize=8.0, fontweight=weight)
+                note = sup_map.get(cell_notes.get((i, j), ""), "")
+                ax.text(j, i, f"{val:.0f}%{note}", ha="center", va="center", color=txt_col, fontsize=8.0, fontweight=weight)
 
     ax.set_xticks(range(n_cols))
     ax.set_xticklabels(cols, fontsize=8.4, fontweight="bold")
@@ -233,7 +247,14 @@ def fig1_cross_family_heatmap(D: Dict[str, dict]) -> None:
         sp.set_visible(True)
         sp.set_color("#BDC3C7")
 
-    fig.subplots_adjust(left=0.31, top=0.89)
+    fig.text(
+        0.53, 0.015,
+        "OpenAI condition markers (non-identical to G6):  ᵃ explicit-rule priors (Stage 2/G2)  |  "
+        "ᵇ natural prose memos (G5-B, n=16)  |  ᶜ temporal simplicity (Stage 2)  |  "
+        "ᵈ 3-prior simple-intended agent control (G2).",
+        ha="center", va="bottom", fontsize=7.6, color="#34495E", style="italic",
+    )
+    fig.subplots_adjust(left=0.31, top=0.89, bottom=0.06)
     save_fig(fig, "fig1_cross_family_heatmap")
 
 
